@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday Bhabhii jiii ! — apki pyaari si nanad 💖</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --pink:#ff69b4;--pink-light:#ffb8d0;--gold:#ffd700;--bg:#0d0515;--glass:rgba(255,255,255,0.04);--glass-border:rgba(255,105,180,0.25); }
+        * { margin:0;padding:0;box-sizing:border-box; }
+        body { font-family:'Poppins',sans-serif;background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden; }
+        
+        /* 3D Canvas Background */
+        #bgCanvas { position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none; }
+        
+        .floating-hearts { position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2; }
+        .float-heart { position:absolute;font-size:1.5rem;animation:floatUp 8s linear infinite;opacity:0.6; }
+        @keyframes floatUp { 0%{transform:translateY(110vh) rotate(0deg) scale(0);opacity:0;}10%{opacity:0.7;}90%{opacity:0.5;}100%{transform:translateY(-10vh) rotate(360deg) scale(1);opacity:0;} }
+        .main { position:relative;z-index:10;max-width:800px;margin:0 auto;padding:20px; }
+        
+        .hero { min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center; }
+        .hero-name { font-family:'Great Vibes',cursive;font-size:clamp(4rem,10vw,8rem);background:linear-gradient(45deg,#ff69b4,#ffd700,#ff69b4);background-size:300% 300%;webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s ease infinite; }
+        @keyframes shimmer { 0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;} }
+        .hero-subtitle { font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--pink-light); }
+        .hero-from { display:inline-flex;align-items:center;gap:6px;background:rgba(255,105,180,0.1);border:1px solid rgba(255,105,180,0.2);border-radius:30px;padding:6px 18px;font-size:0.85rem;color:var(--pink-light); }
+        .scroll-down { text-align:center;margin-top:30px;color:rgba(255,255,255,0.4);font-size:0.8rem;letter-spacing:3px;animation:bounce 2s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+        
+        .section { padding:50px 20px;text-align:center; }
+        .section-title { font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--pink);margin-bottom:15px; }
+        
+        .reveal-section { padding:60px 20px;text-align:center;min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center; }
+        .countdown-number { font-family:'Playfair Display',serif;font-size:clamp(4rem,12vw,8rem);font-weight:900;color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,0.5); }
+        .reveal-message { font-family:'Dancing Script',cursive;font-size:clamp(1.1rem,3.5vw,1.6rem);color:var(--pink-light);margin-top:15px;line-height:1.5;max-width:600px; }
+        
+        .stats { display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:40px 0; }
+        .stat-box { background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:20px;padding:25px;min-width:130px;text-align:center;transition:0.3s; }
+        .stat-box:hover { transform:translateY(-8px);border-color:var(--pink); }
+        .stat-icon { font-size:2.5rem;margin-bottom:8px; }
+        .stat-num { font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--pink); }
+        .stat-label { font-size:0.8rem;color:#aaa;margin-top:4px; }
+        
+        .gallery { display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:40px 0; }
+        .polaroid { background:#fff;padding:12px 12px 40px 12px;border-radius:4px;box-shadow:0 15px 40px rgba(0,0,0,0.5);width:150px;transition:0.4s;cursor:pointer; }
+        .polaroid:nth-child(1){transform:rotate(-6deg);}.polaroid:nth-child(2){transform:rotate(4deg);}.polaroid:nth-child(3){transform:rotate(-3deg);}
+        .polaroid:hover { transform:rotate(0deg) scale(1.1)!important;box-shadow:0 25px 60px rgba(255,105,180,0.5);z-index:10; }
+        .polaroid-img { width:100%;height:100px;border-radius:2px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:3rem; }
+        .pi1{background:linear-gradient(135deg,#ff9a9e,#fecfef);}.pi2{background:linear-gradient(120deg,#ffb8d0,#ffe0f0);}.pi3{background:linear-gradient(to top,#ffc0cb,#ffe4e1);}
+        .polaroid p { color:#333;font-family:'Dancing Script',cursive;font-size:1.1rem;font-weight:700; }
+        
+        .proposal-section { padding:50px 0; }
+        .proposal-card { background:linear-gradient(135deg,rgba(255,105,180,0.1),rgba(255,20,147,0.05));backdrop-filter:blur(20px);border:1px solid rgba(255,105,180,0.35);border-radius:30px;padding:40px 30px;max-width:550px;margin:0 auto; }
+        .big-heart { font-size:4rem;animation:heartbeat 1s infinite; }
+        @keyframes heartbeat { 0%,100%{transform:scale(1);}15%{transform:scale(1.3);}30%{transform:scale(1);}45%{transform:scale(1.2);}60%{transform:scale(1);} }
+        .proposal-card h2 { font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--pink); }
+        .proposal-card p { color:#ddd;line-height:1.7;margin:8px 0;font-size:0.9rem; }
+        
+        .btn { display:inline-block;padding:14px 38px;border:none;border-radius:50px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.95rem;letter-spacing:1px;transition:0.3s;margin:8px; }
+        .btn-pink { background:linear-gradient(135deg,#ff1493,#ff69b4);color:#fff;box-shadow:0 10px 30px rgba(255,105,180,0.4); }
+        .btn-pink:hover { transform:scale(1.04) translateY(-4px);box-shadow:0 20px 50px rgba(255,105,180,0.6); }
+        .btn-gold { background:linear-gradient(135deg,#ffd700,#ffa500);color:#1a0030;box-shadow:0 10px 30px rgba(255,215,0,0.4);font-size:1.1rem;padding:16px 48px; }
+        .btn-gold:hover { transform:scale(1.04) translateY(-4px);box-shadow:0 20px 50px rgba(255,215,0,0.6); }
+        
+        .firework { position:fixed;width:6px;height:6px;border-radius:50%;z-index:300;pointer-events:none;animation:burst 1.5s ease-out forwards; }
+        @keyframes burst { 0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0;} }
+        
+        .love-modal-overlay { display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;justify-content:center;align-items:center; }
+        .love-modal-overlay.active { display:flex!important; }
+        .love-modal { width:600px;max-width:94vw;max-height:85vh;background:#fffef8;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,0.6);position:relative;overflow-y:auto;animation:modalIn 0.4s ease; }
+        @keyframes modalIn { from{opacity:0;transform:scale(0.85);} to{opacity:1;transform:scale(1);} }
+        .love-modal .card-ribbon { width:100%;height:4px;background:linear-gradient(90deg,#ff69b4,#ffd700,#ff69b4);position:sticky;top:0;z-index:2; }
+        .love-modal .card-close { position:absolute;top:12px;right:15px;z-index:3;width:35px;height:35px;border-radius:50%;background:#ff69b4;color:#fff;border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center; }
+        .love-modal .card-inner { display:flex;padding:25px; }
+        .love-modal .card-photo-side { width:44%;display:flex;flex-direction:column;align-items:center;padding-right:18px;border-right:1px solid #e8d0d8; }
+        .love-modal .card-photo-frame { width:155px;height:195px;border:5px solid #fff;border-radius:6px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.2);margin-bottom:10px; }
+        .love-modal .card-photo-frame img { width:100%;height:100%;object-fit:cover; }
+        .love-modal .card-photo-nav { display:flex;align-items:center;gap:10px;margin-top:5px; }
+        .love-modal .nav-arrow { width:30px;height:30px;border-radius:50%;background:#ff69b4;color:#fff;border:none;cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:center; }
+        .love-modal .nav-dots { display:flex;gap:4px; }
+        .love-modal .nav-dot { width:6px;height:6px;border-radius:50%;background:#d4a0b0;cursor:pointer;transition:0.3s; }
+        .love-modal .nav-dot.active { background:#ff69b4;width:18px;border-radius:10px; }
+        .love-modal .card-photo-caption { font-family:'Dancing Script',cursive;font-size:0.8rem;color:#6b2040;margin-top:4px; }
+        .love-modal .card-msg-side { width:56%;padding-left:18px;text-align:center;overflow-y:auto;max-height:280px; }
+        .love-modal .card-msg-side h3 { font-family:'Great Vibes',cursive;font-size:1.5rem;color:#5a2035;margin-bottom:4px; }
+        .love-modal .msg-line { width:40px;height:2px;background:linear-gradient(90deg,transparent,#d4a0b0,transparent);margin:6px auto; }
+        .love-modal .msg-text { font-family:'Dancing Script',cursive;font-size:0.85rem;color:#4a1530;line-height:1.7;white-space:pre-line; }
+        .love-modal .msg-sign { font-family:'Dancing Script',cursive;font-size:1.1rem;color:#6b2040;margin-top:8px; }
+        @media (max-width:650px) { .love-modal .card-inner{flex-direction:column;}.love-modal .card-photo-side{width:100%;border-right:none;border-bottom:1px solid #e8d0d8;padding:0 0 15px;margin-bottom:12px;}.love-modal .card-msg-side{width:100%;padding-left:0;max-height:220px;}.love-modal .card-photo-frame{width:120px;height:155px;} }
+        
+        .music-btn { position:fixed;top:20px;right:20px;z-index:100;width:50px;height:50px;border-radius:50%;background:rgba(20,5,25,0.8);border:2px solid var(--pink);color:var(--pink);cursor:pointer;font-size:1.2rem;transition:0.3s;display:flex;align-items:center;justify-content:center; }
+        .music-btn:hover { background:var(--pink);color:#fff; }
+        .music-btn.playing { animation:pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{box-shadow:0 0 15px rgba(255,105,180,0.3);}50%{box-shadow:0 0 40px rgba(255,105,180,0.6);} }
+    </style>
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <audio id="bgMusic" loop preload="auto"><source src="assets/music/ishq-wala-love.mp3" type="audio/mpeg"></audio>
+    <button class="music-btn" id="musicToggle">🎵</button>
+
+    <div class="love-modal-overlay" id="loveModalOverlay">
+        <div class="love-modal">
+            <div class="card-ribbon"></div>
+            <button class="card-close" onclick="closeLoveCard()">✕</button>
+            <div class="card-inner">
+                <div class="card-photo-side">
+                    <div class="card-photo-frame"><img id="modalPhoto" src="" alt="Memory"></div>
+                    <div class="card-photo-nav">
+                        <button class="nav-arrow" onclick="prevCardPhoto()">◀</button>
+                        <div class="nav-dots" id="modalDots"></div>
+                        <button class="nav-arrow" onclick="nextCardPhoto()">▶</button>
+                    </div>
+                    <p class="card-photo-caption" id="modalCaption"></p>
+                </div>
+                <div class="card-msg-side">
+                    <h3 id="modalTitle"></h3>
+                    <div class="msg-line"></div>
+                    <p class="msg-text" id="modalMessage"></p>
+                    <p class="msg-sign">— Forever Yours, Titiksha 💝</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="hero">
+            <h1 class="hero-name">Tista Bhabhii</h1>
+            <p class="hero-subtitle">~ My Beautiful bhaiyaa ki girlfriend/ meri bhabhii ~</p>
+            <div class="hero-from"><span>💝</span> From Your Titiksha <span>💝</span></div>
+            <div class="scroll-down">↓ Scroll Down ↓</div>
+        </div>
+
+        <div class="reveal-section" id="revealSection">
+            <p style="color:var(--pink-light);font-size:1.1rem;margin-bottom:15px;">Something special is coming... 💫</p>
+            <div class="countdown-number" id="countdownDisplay">5</div>
+            <div class="reveal-message" id="revealMessage" style="display:none;"></div>
+            <div id="crackerStatus" style="display:none;margin-top:10px;"></div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🎂 Your Birthday Cake 🎂</h2>
+            <div style="font-size:8rem;animation:heartbeat 1.5s infinite;cursor:pointer;" onclick="launchFireworks()">🎂</div>
+            <p style="color:#aaa;font-size:0.8rem;margin-top:5px;">Click cake for magic! 🎉</p>
+        </div>
+
+        <div class="section"><div class="stats">
+            <div class="stat-box"><div class="stat-icon">💖</div><div class="stat-num" data-target="1000">0</div><div class="stat-label">Times I Smile For You</div></div>
+            <div class="stat-box"><div class="stat-icon">💕</div><div class="stat-num" data-target="365">0</div><div class="stat-label">Days You're Special</div></div>
+            <div class="stat-box"><div class="stat-icon">💗</div><div class="stat-num" data-target="100">0</div><div class="stat-label">% My Love For You</div></div>
+        </div></div>
+
+        <div class="section"><div class="gallery">
+            <div class="polaroid"><div class="polaroid-img pi1">💫</div><p>My Bhabhii</p></div>
+            <div class="polaroid"><div class="polaroid-img pi2">💝</div><p>My Love</p></div>
+            <div class="polaroid"><div class="polaroid-img pi3">🌹</div><p>My Bhaiya ki girlfriend</p></div>
+        </div></div>
+
+        <div class="section">
+            <h2 class="section-title" style="font-size:2rem;">💌 A Special Love Card 💌</h2>
+            <p style="color:#ccc;margin-bottom:20px;">I made something special for you... 💕</p>
+            <button class="btn btn-gold" onclick="openLoveCard()">💌 Open Your Love Card 💌</button>
+        </div>
+
+        <div class="proposal-section"><div class="proposal-card">
+            <div class="big-heart">💖</div>
+            <h2>Happy Birthday, My Bhabhiii!</h2>
+            <p>Bhabhiii , you are lovely - very pretty my heart smiles when i am talking to you You are one of the sweetest and most caring people in my life. Your kindness, love, and supportmake every moment special.Thank you for always being there with your beautiful smile and warm heart. 🤍💕</p>
+            <p>Aaj apka din hai i hope you be happy alwayysss. 👑</p>
+            <p style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--pink-light);">I Love You, Bhabhiii! 💖</p>
+            <button class="btn btn-pink" onclick="launchFireworks()">🎂 Click for Magic! 🎂</button>
+        </div></div>
+
+        <div style="text-align:center;padding:30px;color:#aaa;font-size:0.8rem;">Made with 💖 by <span style="color:var(--pink);">Titiksha</span> for <span style="color:var(--pink);">Bhabhii</span> • 9 May 2026 🎂</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // ==================== 3D HEARTS BACKGROUND ====================
+        try {
+            const canvas=document.getElementById('bgCanvas');
+            const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+            renderer.setSize(window.innerWidth,window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+            const scene=new THREE.Scene();
+            const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+            camera.position.z=30;
+            scene.add(new THREE.AmbientLight(0xffffff,0.5));
+            const l1=new THREE.PointLight(0xff69b4,0.8,60);l1.position.set(8,8,20);scene.add(l1);
+            
+            function hs(){const s=new THREE.Shape();s.moveTo(0,0.5);s.bezierCurveTo(0,1.5,-2,1.5,-2,0.5);s.bezierCurveTo(-2,-1,0,-1.5,0,-2.5);s.bezierCurveTo(0,-1.5,2,-1,2,0.5);s.bezierCurveTo(2,1.5,0,1.5,0,0.5);return s;}
+            
+            for(let i=0;i<50;i++){
+                const g=new THREE.ExtrudeGeometry(hs(),{depth:0.1,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.05});
+                const m=new THREE.MeshPhongMaterial({color:new THREE.Color().setHSL(0.9+Math.random()*0.1,0.8,0.6+Math.random()*0.4),emissive:new THREE.Color().setHSL(0.9,0.4,0.1),shininess:120,transparent:true,opacity:0.4+Math.random()*0.5});
+                const h=new THREE.Mesh(g,m);
+                h.position.set((Math.random()-0.5)*40,(Math.random()-0.5)*35,(Math.random()-0.5)*15);
+                h.rotation.set(Math.random()*Math.PI*2,Math.random()*Math.PI*2,Math.random()*Math.PI*2);
+                h.userData={rx:(Math.random()-0.5)*0.005,ry:(Math.random()-0.5)*0.005,rz:(Math.random()-0.5)*0.005,fs:0.001+Math.random()*0.003,fa:0.5+Math.random()*2,iy:h.position.y,ph:Math.random()*Math.PI*2};
+                scene.add(h);
+            }
+            
+            const sg=new THREE.BufferGeometry();const sc2=800;const sp=new Float32Array(sc2*3);const scl=new Float32Array(sc2*3);
+            for(let i=0;i<sc2*3;i+=3){sp[i]=(Math.random()-0.5)*45;sp[i+1]=(Math.random()-0.5)*45;sp[i+2]=(Math.random()-0.5)*20;const c=Math.random();if(c<0.5){scl[i]=1;scl[i+1]=0.4;scl[i+2]=0.7;}else{scl[i]=1;scl[i+1]=1;scl[i+2]=1;}}
+            sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('color',new THREE.BufferAttribute(scl,3));
+            const st=new THREE.Points(sg,new THREE.PointsMaterial({size:0.1,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending}));scene.add(st);
+            
+            let mx=0,my=0;
+            document.addEventListener('mousemove',(e)=>{mx=(e.clientX/window.innerWidth-0.5)*2;my=(e.clientY/window.innerHeight-0.5)*2;});
+            
+            function anim(){
+                requestAnimationFrame(anim);
+                const t=Date.now()*0.001;
+                scene.children.forEach(o=>{if(o.userData&&o.userData.fs){o.rotation.x+=o.userData.rx||0;o.rotation.y+=o.userData.ry||0;o.rotation.z+=o.userData.rz||0;if(o.userData.iy!==undefined)o.position.y=o.userData.iy+Math.sin(t*o.userData.fs+o.userData.ph)*o.userData.fa;}});
+                st.rotation.x+=0.00004;st.rotation.y+=0.00008;
+                camera.position.x+=(mx*2-camera.position.x)*0.02;
+                camera.position.y+=(-my*1.5-camera.position.y)*0.02;
+                camera.lookAt(0,0,0);
+                renderer.render(scene,camera);
+            }
+            anim();
+            window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+        } catch(e) {
+            console.log('3D hearts fallback — using CSS hearts only 💖');
+        }
+
+        // Floating CSS Hearts
+        setInterval(()=>{const h=document.createElement('div');h.className='float-heart';h.textContent=['💖','💕','💝','💗'][Math.floor(Math.random()*4)];h.style.left=Math.random()*95+'%';h.style.fontSize=(Math.random()*22+14)+'px';h.style.animationDuration=(Math.random()*6+6)+'s';document.getElementById('floatingHearts').appendChild(h);setTimeout(()=>h.remove(),10000);},500);
+
+        // 5 SEC COUNTDOWN
+        const YOUR_MESSAGE=" I become happy after talking with you!! I want humara bond aisa ban reh !! Iove you so much mere bhaiya jiii ki girlfrienddd😭🎀";
+        let cd=5,cdStarted=false;
+        function startCountdown(){if(cd>0){document.getElementById('countdownDisplay').textContent=cd;cd--;setTimeout(startCountdown,1000);}else{document.getElementById('countdownDisplay').style.display='none';document.getElementById('revealMessage').style.display='block';document.getElementById('revealMessage').textContent=YOUR_MESSAGE;document.getElementById('crackerStatus').style.display='block';document.getElementById('crackerStatus').innerHTML='<p style="font-size:1.5rem;color:var(--gold);">🎆 Happy Birthday Bhabhiii! 🎆</p>';launchFireworks();}}
+        window.addEventListener('scroll',function chk(){const rs=document.getElementById('revealSection');if(rs&&rs.getBoundingClientRect().top<window.innerHeight*0.6&&!cdStarted){cdStarted=true;startCountdown();window.removeEventListener('scroll',chk);}});
+
+        // FIREWORKS
+        function launchFireworks(){for(let i=0;i<150;i++){setTimeout(()=>createFirework(Math.random()*window.innerWidth,Math.random()*window.innerHeight*0.6),i*60);}}
+        function createFirework(x,y){const colors=['#ff69b4','#ffd700','#ff1493','#00ffff','#ff4500','#d4a0ff'];for(let i=0;i<40;i++){const p=document.createElement('div');p.className='firework';const angle=(Math.PI*2/40)*i;const vel=Math.random()*160+70;p.style.cssText=`left:${x}px;top:${y}px;background:${colors[Math.floor(Math.random()*colors.length)]};--dx:${Math.cos(angle)*vel}px;--dy:${Math.sin(angle)*vel}px;`;document.body.appendChild(p);setTimeout(()=>p.remove(),2000);}}
+
+        // STATS COUNTER
+        const statsEl=document.querySelectorAll('.stat-num[data-target]');let statsDone=false;
+        function animStats(){statsEl.forEach(s=>{const t=parseInt(s.getAttribute('data-target')),dur=2000,step=t/(dur/16);let c=0;const u=()=>{c+=step;if(c<t){s.textContent=Math.floor(c);requestAnimationFrame(u);}else s.textContent=t;};u();});}
+        window.addEventListener('scroll',function chk(){const sec=document.querySelector('.stats');if(sec&&sec.getBoundingClientRect().top<window.innerHeight*0.8&&!statsDone){statsDone=true;animStats();window.removeEventListener('scroll',chk);}});
+
+        // LOVE CARD
+        const cardData=[{photo:'https://i.postimg.cc/Njgwgm78/Untitled-design.jpg',caption:'My Favorite Photo 😍',title:'You Are So Pretty! 💖',message:'Bhabhi apko pta hai ya mera fav photo hai!! I like this photo so much ❤️😍 you are so much pretty in this photo babe!! I fall in love after seeing you!! 😻💓\n\nI love you babe 💖'},{photo:'https://i.postimg.cc/W3Zym16B/Untitled-design-(1).jpg',caption:'My Promise 🤞',title:'I Promise You! 💕',message:'I will never becomee a toxic nanad - i love how mere kidnapper si shakal ke bhaiya turns pookiee when with you 🧿'},{photo:'https://i.postimg.cc/WbZ4DGkH/converted-image.jpg',caption:'Don\'t Overthink 😋',title:'I\'m Here For You! 💖',message:'Do not think too much - mere bhaiyaa apse bht pyaar krte hai ek dum gentlemen mtlb the way he blushes when its about you the way he feels scared from you (even when he is stronger -- aone bhai ki thodi to tareef bnti hai nhi to mereko marengee)'},{photo:'https://i.postimg.cc/MK0vP0p5/Untitled-design-(2).jpg',caption:'Forever Love 💓',title:'Until The End of Time! 💫',message:'I will love you as long as the sun burns in the sky as long as the moon shines its light into the dark night until the raging blue oceans become calm and run dry I will love you until the end of time heheheheeh -ye bhaiya apse khna chahhte haii😻💓'},{photo:'https://i.postimg.cc/J7NrMrVc/Untitled-design-(3).jpg',caption:'My Peace 🦋',title:'You Are My Cutieeee! 🌸',message:'yawr ap merii girlfrienddd bn jaoooo !!! 💖'},{photo:'https://i.postimg.cc/HkRDbR1j/Untitled-design-(4).jpg',caption:'My Special Person 💝',title:'You Changed My Brotherrrs lifeeee us 2 kaudi ke insaan m akal aa gyi! 😭',message:'Tum meri life ki sabse pyaari aur special person ho. Jab se tum meri life mein aayi ho, sab kuch badal gaya hai. I am really lucky, love you so much😭💓'},{photo:'https://i.postimg.cc/MT4QwzCc/Screenshot-2026-05-09-at-12-49-14-PM.jpg',caption:'Can\'t Imagine Without You 😙',title:'You Are My Everything! 🎀',message:'Tumhare sath baat karke mera mood humesha sahi ho jata hai. Pata nahi maine kya achha kiya jo tum mujhe mili, par ab tumhare bina life impossible hai😙🎀'},{photo:'https://i.postimg.cc/Hny65YX4/Screenshot-2026-05-09-at-12-50-15-PM.jpg',caption:'Made With Love 💌',title:'For My Special One! 💎',message:'This card made by Titiksha for some one special - BHabhiiiii !!!! I love you so much Bhabhiiii I really moree moree love you mere bhaiyaaaa jii kii wifey!! 😙💓'}];
+        let currentCard=0;
+        function updateCardModal(){const d=cardData[currentCard];document.getElementById('modalPhoto').src=d.photo;document.getElementById('modalCaption').textContent=d.caption;document.getElementById('modalTitle').textContent=d.title;document.getElementById('modalMessage').textContent=d.message;const dots=document.getElementById('modalDots');dots.innerHTML='';for(let i=0;i<cardData.length;i++){const dot=document.createElement('div');dot.className='nav-dot'+(i===currentCard?' active':'');dot.onclick=()=>{currentCard=i;updateCardModal();};dots.appendChild(dot);}}
+        function openLoveCard(){document.getElementById('loveModalOverlay').classList.add('active');currentCard=0;updateCardModal();}
+        function closeLoveCard(){document.getElementById('loveModalOverlay').classList.remove('active');}
+        function nextCardPhoto(){currentCard=(currentCard+1)%cardData.length;updateCardModal();}
+        function prevCardPhoto(){currentCard=(currentCard-1+cardData.length)%cardData.length;updateCardModal();}
+        document.getElementById('loveModalOverlay').addEventListener('click',function(e){if(e.target===this)closeLoveCard();});
+        document.addEventListener('keydown',function(e){if(document.getElementById('loveModalOverlay').classList.contains('active')){if(e.key==='Escape')closeLoveCard();if(e.key==='ArrowRight')nextCardPhoto();if(e.key==='ArrowLeft')prevCardPhoto();}});
+
+        // Music
+        const audio=document.getElementById('bgMusic'),mt=document.getElementById('musicToggle');
+        function startM(){if(audio.paused){audio.play().then(()=>mt.classList.add('playing')).catch(()=>{});}}
+        mt.addEventListener('click',()=>{if(audio.paused){audio.play();mt.classList.add('playing');}else{audio.pause();mt.classList.remove('playing');}});
+        document.addEventListener('click',startM,{once:true});
+    </script>
+</body>
+</html>
