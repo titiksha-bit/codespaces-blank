@@ -1,265 +1,1300 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎂 Happy Birthday Bhabhii jiii ! — apki pyaari si nanad 💖</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root { --pink:#ff69b4;--pink-light:#ffb8d0;--gold:#ffd700;--bg:#0d0515;--glass:rgba(255,255,255,0.04);--glass-border:rgba(255,105,180,0.25); }
-        * { margin:0;padding:0;box-sizing:border-box; }
-        body { font-family:'Poppins',sans-serif;background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden; }
-        
-        /* 3D Canvas Background */
-        #bgCanvas { position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none; }
-        
-        .floating-hearts { position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2; }
-        .float-heart { position:absolute;font-size:1.5rem;animation:floatUp 8s linear infinite;opacity:0.6; }
-        @keyframes floatUp { 0%{transform:translateY(110vh) rotate(0deg) scale(0);opacity:0;}10%{opacity:0.7;}90%{opacity:0.5;}100%{transform:translateY(-10vh) rotate(360deg) scale(1);opacity:0;} }
-        .main { position:relative;z-index:10;max-width:800px;margin:0 auto;padding:20px; }
-        
-        .hero { min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center; }
-        .hero-name { font-family:'Great Vibes',cursive;font-size:clamp(4rem,10vw,8rem);background:linear-gradient(45deg,#ff69b4,#ffd700,#ff69b4);background-size:300% 300%;webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s ease infinite; }
-        @keyframes shimmer { 0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;} }
-        .hero-subtitle { font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--pink-light); }
-        .hero-from { display:inline-flex;align-items:center;gap:6px;background:rgba(255,105,180,0.1);border:1px solid rgba(255,105,180,0.2);border-radius:30px;padding:6px 18px;font-size:0.85rem;color:var(--pink-light); }
-        .scroll-down { text-align:center;margin-top:30px;color:rgba(255,255,255,0.4);font-size:0.8rem;letter-spacing:3px;animation:bounce 2s infinite; }
-        @keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
-        
-        .section { padding:50px 20px;text-align:center; }
-        .section-title { font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--pink);margin-bottom:15px; }
-        
-        .reveal-section { padding:60px 20px;text-align:center;min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center; }
-        .countdown-number { font-family:'Playfair Display',serif;font-size:clamp(4rem,12vw,8rem);font-weight:900;color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,0.5); }
-        .reveal-message { font-family:'Dancing Script',cursive;font-size:clamp(1.1rem,3.5vw,1.6rem);color:var(--pink-light);margin-top:15px;line-height:1.5;max-width:600px; }
-        
-        .stats { display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:40px 0; }
-        .stat-box { background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:20px;padding:25px;min-width:130px;text-align:center;transition:0.3s; }
-        .stat-box:hover { transform:translateY(-8px);border-color:var(--pink); }
-        .stat-icon { font-size:2.5rem;margin-bottom:8px; }
-        .stat-num { font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--pink); }
-        .stat-label { font-size:0.8rem;color:#aaa;margin-top:4px; }
-        
-        .gallery { display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:40px 0; }
-        .polaroid { background:#fff;padding:12px 12px 40px 12px;border-radius:4px;box-shadow:0 15px 40px rgba(0,0,0,0.5);width:150px;transition:0.4s;cursor:pointer; }
-        .polaroid:nth-child(1){transform:rotate(-6deg);}.polaroid:nth-child(2){transform:rotate(4deg);}.polaroid:nth-child(3){transform:rotate(-3deg);}
-        .polaroid:hover { transform:rotate(0deg) scale(1.1)!important;box-shadow:0 25px 60px rgba(255,105,180,0.5);z-index:10; }
-        .polaroid-img { width:100%;height:100px;border-radius:2px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:3rem; }
-        .pi1{background:linear-gradient(135deg,#ff9a9e,#fecfef);}.pi2{background:linear-gradient(120deg,#ffb8d0,#ffe0f0);}.pi3{background:linear-gradient(to top,#ffc0cb,#ffe4e1);}
-        .polaroid p { color:#333;font-family:'Dancing Script',cursive;font-size:1.1rem;font-weight:700; }
-        
-        .proposal-section { padding:50px 0; }
-        .proposal-card { background:linear-gradient(135deg,rgba(255,105,180,0.1),rgba(255,20,147,0.05));backdrop-filter:blur(20px);border:1px solid rgba(255,105,180,0.35);border-radius:30px;padding:40px 30px;max-width:550px;margin:0 auto; }
-        .big-heart { font-size:4rem;animation:heartbeat 1s infinite; }
-        @keyframes heartbeat { 0%,100%{transform:scale(1);}15%{transform:scale(1.3);}30%{transform:scale(1);}45%{transform:scale(1.2);}60%{transform:scale(1);} }
-        .proposal-card h2 { font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--pink); }
-        .proposal-card p { color:#ddd;line-height:1.7;margin:8px 0;font-size:0.9rem; }
-        
-        .btn { display:inline-block;padding:14px 38px;border:none;border-radius:50px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.95rem;letter-spacing:1px;transition:0.3s;margin:8px; }
-        .btn-pink { background:linear-gradient(135deg,#ff1493,#ff69b4);color:#fff;box-shadow:0 10px 30px rgba(255,105,180,0.4); }
-        .btn-pink:hover { transform:scale(1.04) translateY(-4px);box-shadow:0 20px 50px rgba(255,105,180,0.6); }
-        .btn-gold { background:linear-gradient(135deg,#ffd700,#ffa500);color:#1a0030;box-shadow:0 10px 30px rgba(255,215,0,0.4);font-size:1.1rem;padding:16px 48px; }
-        .btn-gold:hover { transform:scale(1.04) translateY(-4px);box-shadow:0 20px 50px rgba(255,215,0,0.6); }
-        
-        .firework { position:fixed;width:6px;height:6px;border-radius:50%;z-index:300;pointer-events:none;animation:burst 1.5s ease-out forwards; }
-        @keyframes burst { 0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0;} }
-        
-        .love-modal-overlay { display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;justify-content:center;align-items:center; }
-        .love-modal-overlay.active { display:flex!important; }
-        .love-modal { width:600px;max-width:94vw;max-height:85vh;background:#fffef8;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,0.6);position:relative;overflow-y:auto;animation:modalIn 0.4s ease; }
-        @keyframes modalIn { from{opacity:0;transform:scale(0.85);} to{opacity:1;transform:scale(1);} }
-        .love-modal .card-ribbon { width:100%;height:4px;background:linear-gradient(90deg,#ff69b4,#ffd700,#ff69b4);position:sticky;top:0;z-index:2; }
-        .love-modal .card-close { position:absolute;top:12px;right:15px;z-index:3;width:35px;height:35px;border-radius:50%;background:#ff69b4;color:#fff;border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center; }
-        .love-modal .card-inner { display:flex;padding:25px; }
-        .love-modal .card-photo-side { width:44%;display:flex;flex-direction:column;align-items:center;padding-right:18px;border-right:1px solid #e8d0d8; }
-        .love-modal .card-photo-frame { width:155px;height:195px;border:5px solid #fff;border-radius:6px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.2);margin-bottom:10px; }
-        .love-modal .card-photo-frame img { width:100%;height:100%;object-fit:cover; }
-        .love-modal .card-photo-nav { display:flex;align-items:center;gap:10px;margin-top:5px; }
-        .love-modal .nav-arrow { width:30px;height:30px;border-radius:50%;background:#ff69b4;color:#fff;border:none;cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:center; }
-        .love-modal .nav-dots { display:flex;gap:4px; }
-        .love-modal .nav-dot { width:6px;height:6px;border-radius:50%;background:#d4a0b0;cursor:pointer;transition:0.3s; }
-        .love-modal .nav-dot.active { background:#ff69b4;width:18px;border-radius:10px; }
-        .love-modal .card-photo-caption { font-family:'Dancing Script',cursive;font-size:0.8rem;color:#6b2040;margin-top:4px; }
-        .love-modal .card-msg-side { width:56%;padding-left:18px;text-align:center;overflow-y:auto;max-height:280px; }
-        .love-modal .card-msg-side h3 { font-family:'Great Vibes',cursive;font-size:1.5rem;color:#5a2035;margin-bottom:4px; }
-        .love-modal .msg-line { width:40px;height:2px;background:linear-gradient(90deg,transparent,#d4a0b0,transparent);margin:6px auto; }
-        .love-modal .msg-text { font-family:'Dancing Script',cursive;font-size:0.85rem;color:#4a1530;line-height:1.7;white-space:pre-line; }
-        .love-modal .msg-sign { font-family:'Dancing Script',cursive;font-size:1.1rem;color:#6b2040;margin-top:8px; }
-        @media (max-width:650px) { .love-modal .card-inner{flex-direction:column;}.love-modal .card-photo-side{width:100%;border-right:none;border-bottom:1px solid #e8d0d8;padding:0 0 15px;margin-bottom:12px;}.love-modal .card-msg-side{width:100%;padding-left:0;max-height:220px;}.love-modal .card-photo-frame{width:120px;height:155px;} }
-        
-        .music-btn { position:fixed;top:20px;right:20px;z-index:100;width:50px;height:50px;border-radius:50%;background:rgba(20,5,25,0.8);border:2px solid var(--pink);color:var(--pink);cursor:pointer;font-size:1.2rem;transition:0.3s;display:flex;align-items:center;justify-content:center; }
-        .music-btn:hover { background:var(--pink);color:#fff; }
-        .music-btn.playing { animation:pulse 2s infinite; }
-        @keyframes pulse { 0%,100%{box-shadow:0 0 15px rgba(255,105,180,0.3);}50%{box-shadow:0 0 40px rgba(255,105,180,0.6);} }
-    </style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cogniva — Your Complete Health, Powered by AI</title>
+  <meta name="description" content="Cogniva — AI-powered all-body health app. Doctor reports, scan analysis, health plans, reminders, and live AI assistant."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='url(%23g)'/><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231dbba8'/><stop offset='1' stop-color='%233a9ef0'/></linearGradient></defs><circle cx='50' cy='50' r='28' fill='none' stroke='white' stroke-width='11' stroke-dasharray='120 200' stroke-dashoffset='-10'/></svg>"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#06091a;font-family:'DM Sans',sans-serif;}
+    #root{min-height:100vh;}
+  </style>
 </head>
 <body>
-    <canvas id="bgCanvas"></canvas>
-    <div class="floating-hearts" id="floatingHearts"></div>
-    <audio id="bgMusic" loop preload="auto"><source src="assets/music/ishq-wala-love.mp3" type="audio/mpeg"></audio>
-    <button class="music-btn" id="musicToggle">🎵</button>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
 
-    <div class="love-modal-overlay" id="loveModalOverlay">
-        <div class="love-modal">
-            <div class="card-ribbon"></div>
-            <button class="card-close" onclick="closeLoveCard()">✕</button>
-            <div class="card-inner">
-                <div class="card-photo-side">
-                    <div class="card-photo-frame"><img id="modalPhoto" src="" alt="Memory"></div>
-                    <div class="card-photo-nav">
-                        <button class="nav-arrow" onclick="prevCardPhoto()">◀</button>
-                        <div class="nav-dots" id="modalDots"></div>
-                        <button class="nav-arrow" onclick="nextCardPhoto()">▶</button>
-                    </div>
-                    <p class="card-photo-caption" id="modalCaption"></p>
-                </div>
-                <div class="card-msg-side">
-                    <h3 id="modalTitle"></h3>
-                    <div class="msg-line"></div>
-                    <p class="msg-text" id="modalMessage"></p>
-                    <p class="msg-sign">— Forever Yours, Titiksha 💝</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    /* ════════════════════════════════════════════════════════
+       LOGIN PAGE
+    ════════════════════════════════════════════════════════ */
+    
+/* ─── tiny backend ─────────────────────────────────────────────────────────── */
+const Backend = {
+  otpStore: {},
+  async sendOTP(phone) {
+    await delay(900);
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    Backend.otpStore[phone] = { code, exp: Date.now() + 5 * 60 * 1000 };
+    console.log(`[Cogniva OTP] ${phone} → ${code}`);   // visible in console
+    return { ok: true, message: `OTP sent to ${phone}` };
+  },
+  async verifyOTP(phone, code) {
+    await delay(700);
+    const rec = Backend.otpStore[phone];
+    if (!rec) return { ok: false, error: "No OTP found. Please resend." };
+    if (Date.now() > rec.exp) return { ok: false, error: "OTP expired. Please resend." };
+    if (rec.code !== code.trim()) return { ok: false, error: "Incorrect OTP. Try again." };
+    delete Backend.otpStore[phone];
+    return { ok: true, token: `tok_${Math.random().toString(36).slice(2)}`, user: { phone, name: "Aryan Kumar" } };
+  },
+  async loginEmail(email, password) {
+    await delay(1200);
+    if (!email.includes("@")) return { ok: false, error: "Invalid email address." };
+    // password check skipped in demo
+    return { ok: true, token: `tok_${Math.random().toString(36).slice(2)}`, user: { email, name: "Aryan Kumar" } };
+  },
+};
 
-    <div class="main">
-        <div class="hero">
-            <h1 class="hero-name">Tista Bhabhii</h1>
-            <p class="hero-subtitle">~ My Beautiful bhaiyaa ki girlfriend/ meri bhabhii ~</p>
-            <div class="hero-from"><span>💝</span> From Your Titiksha <span>💝</span></div>
-            <div class="scroll-down">↓ Scroll Down ↓</div>
-        </div>
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-        <div class="reveal-section" id="revealSection">
-            <p style="color:var(--pink-light);font-size:1.1rem;margin-bottom:15px;">Something special is coming... 💫</p>
-            <div class="countdown-number" id="countdownDisplay">5</div>
-            <div class="reveal-message" id="revealMessage" style="display:none;"></div>
-            <div id="crackerStatus" style="display:none;margin-top:10px;"></div>
-        </div>
+/* ─── particles ────────────────────────────────────────────────────────────── */
+const PTS = Array.from({ length: 36 }, (_, i) => ({
+  id: i, x: Math.random() * 100, y: Math.random() * 100,
+  s: Math.random() * 3 + 1, dur: Math.random() * 14 + 8,
+  del: Math.random() * 8, op: Math.random() * 0.3 + 0.06,
+}));
 
-        <div class="section">
-            <h2 class="section-title">🎂 Your Birthday Cake 🎂</h2>
-            <div style="font-size:8rem;animation:heartbeat 1.5s infinite;cursor:pointer;" onclick="launchFireworks()">🎂</div>
-            <p style="color:#aaa;font-size:0.8rem;margin-top:5px;">Click cake for magic! 🎉</p>
-        </div>
+/* ─── helpers ──────────────────────────────────────────────────────────────── */
+function useIn(ms) {
+  const [v, set] = useState(false);
+  useEffect(() => { const t = setTimeout(() => set(true), ms); return () => clearTimeout(t); }, []);
+  return v;
+}
 
-        <div class="section"><div class="stats">
-            <div class="stat-box"><div class="stat-icon">💖</div><div class="stat-num" data-target="1000">0</div><div class="stat-label">Times I Smile For You</div></div>
-            <div class="stat-box"><div class="stat-icon">💕</div><div class="stat-num" data-target="365">0</div><div class="stat-label">Days You're Special</div></div>
-            <div class="stat-box"><div class="stat-icon">💗</div><div class="stat-num" data-target="100">0</div><div class="stat-label">% My Love For You</div></div>
-        </div></div>
+/* ═══════════════════════════════════════════════════════════════════════════ */
+function CognivaLogin(props) {
+  const [phase, setPhase]       = useState("splash");   // splash | expand | login
+  const [tab, setTab]           = useState("email");     // email | phone
+  const [email, setEmail]       = useState("");
+  const [password, setPassword] = useState("");
+  const [showPw, setShowPw]     = useState(false);
+  const [phone, setPhone]       = useState("");
+  const [otp, setOtp]           = useState(["","","","","",""]);
+  const [otpSent, setOtpSent]   = useState(false);
+  const [loading, setLoading]   = useState(false);
+  const [err, setErr]           = useState("");
+  const [success, setSuccess]   = useState(false);
+  const [focused, setFocused]   = useState(null);
+  const [shake, setShake]       = useState(false);
+  const [resendTimer, setResendTimer] = useState(0);
+  const otpRefs = useRef([]);
+  const timerRef = useRef(null);
 
-        <div class="section"><div class="gallery">
-            <div class="polaroid"><div class="polaroid-img pi1">💫</div><p>My Bhabhii</p></div>
-            <div class="polaroid"><div class="polaroid-img pi2">💝</div><p>My Love</p></div>
-            <div class="polaroid"><div class="polaroid-img pi3">🌹</div><p>My Bhaiya ki girlfriend</p></div>
-        </div></div>
+  const logoIn  = useIn(200);
+  const formIn  = useIn(100);
 
-        <div class="section">
-            <h2 class="section-title" style="font-size:2rem;">💌 A Special Love Card 💌</h2>
-            <p style="color:#ccc;margin-bottom:20px;">I made something special for you... 💕</p>
-            <button class="btn btn-gold" onclick="openLoveCard()">💌 Open Your Love Card 💌</button>
-        </div>
+  /* splash → expand after 1.6 s */
+  useEffect(() => {
+    const t1 = setTimeout(() => setPhase("expand"), 1600);
+    const t2 = setTimeout(() => setPhase("login"),  2500);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, []);
 
-        <div class="proposal-section"><div class="proposal-card">
-            <div class="big-heart">💖</div>
-            <h2>Happy Birthday, My Bhabhiii!</h2>
-            <p>Bhabhiii , you are lovely - very pretty my heart smiles when i am talking to you You are one of the sweetest and most caring people in my life. Your kindness, love, and supportmake every moment special.Thank you for always being there with your beautiful smile and warm heart. 🤍💕</p>
-            <p>Aaj apka din hai i hope you be happy alwayysss. 👑</p>
-            <p style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--pink-light);">I Love You, Bhabhiii! 💖</p>
-            <button class="btn btn-pink" onclick="launchFireworks()">🎂 Click for Magic! 🎂</button>
-        </div></div>
+  /* resend countdown */
+  useEffect(() => {
+    if (resendTimer <= 0) return;
+    timerRef.current = setInterval(() => setResendTimer(t => { if (t <= 1) clearInterval(timerRef.current); return t - 1; }), 1000);
+    return () => clearInterval(timerRef.current);
+  }, [resendTimer]);
 
-        <div style="text-align:center;padding:30px;color:#aaa;font-size:0.8rem;">Made with 💖 by <span style="color:var(--pink);">Titiksha</span> for <span style="color:var(--pink);">Bhabhii</span> • 9 May 2026 🎂</div>
-    </div>
+  function doShake(msg) { setErr(msg); setShake(true); setTimeout(() => setShake(false), 600); }
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script>
-        // ==================== 3D HEARTS BACKGROUND ====================
-        try {
-            const canvas=document.getElementById('bgCanvas');
-            const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-            renderer.setSize(window.innerWidth,window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-            const scene=new THREE.Scene();
-            const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
-            camera.position.z=30;
-            scene.add(new THREE.AmbientLight(0xffffff,0.5));
-            const l1=new THREE.PointLight(0xff69b4,0.8,60);l1.position.set(8,8,20);scene.add(l1);
-            
-            function hs(){const s=new THREE.Shape();s.moveTo(0,0.5);s.bezierCurveTo(0,1.5,-2,1.5,-2,0.5);s.bezierCurveTo(-2,-1,0,-1.5,0,-2.5);s.bezierCurveTo(0,-1.5,2,-1,2,0.5);s.bezierCurveTo(2,1.5,0,1.5,0,0.5);return s;}
-            
-            for(let i=0;i<50;i++){
-                const g=new THREE.ExtrudeGeometry(hs(),{depth:0.1,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.05});
-                const m=new THREE.MeshPhongMaterial({color:new THREE.Color().setHSL(0.9+Math.random()*0.1,0.8,0.6+Math.random()*0.4),emissive:new THREE.Color().setHSL(0.9,0.4,0.1),shininess:120,transparent:true,opacity:0.4+Math.random()*0.5});
-                const h=new THREE.Mesh(g,m);
-                h.position.set((Math.random()-0.5)*40,(Math.random()-0.5)*35,(Math.random()-0.5)*15);
-                h.rotation.set(Math.random()*Math.PI*2,Math.random()*Math.PI*2,Math.random()*Math.PI*2);
-                h.userData={rx:(Math.random()-0.5)*0.005,ry:(Math.random()-0.5)*0.005,rz:(Math.random()-0.5)*0.005,fs:0.001+Math.random()*0.003,fa:0.5+Math.random()*2,iy:h.position.y,ph:Math.random()*Math.PI*2};
-                scene.add(h);
-            }
-            
-            const sg=new THREE.BufferGeometry();const sc2=800;const sp=new Float32Array(sc2*3);const scl=new Float32Array(sc2*3);
-            for(let i=0;i<sc2*3;i+=3){sp[i]=(Math.random()-0.5)*45;sp[i+1]=(Math.random()-0.5)*45;sp[i+2]=(Math.random()-0.5)*20;const c=Math.random();if(c<0.5){scl[i]=1;scl[i+1]=0.4;scl[i+2]=0.7;}else{scl[i]=1;scl[i+1]=1;scl[i+2]=1;}}
-            sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('color',new THREE.BufferAttribute(scl,3));
-            const st=new THREE.Points(sg,new THREE.PointsMaterial({size:0.1,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending}));scene.add(st);
-            
-            let mx=0,my=0;
-            document.addEventListener('mousemove',(e)=>{mx=(e.clientX/window.innerWidth-0.5)*2;my=(e.clientY/window.innerHeight-0.5)*2;});
-            
-            function anim(){
-                requestAnimationFrame(anim);
-                const t=Date.now()*0.001;
-                scene.children.forEach(o=>{if(o.userData&&o.userData.fs){o.rotation.x+=o.userData.rx||0;o.rotation.y+=o.userData.ry||0;o.rotation.z+=o.userData.rz||0;if(o.userData.iy!==undefined)o.position.y=o.userData.iy+Math.sin(t*o.userData.fs+o.userData.ph)*o.userData.fa;}});
-                st.rotation.x+=0.00004;st.rotation.y+=0.00008;
-                camera.position.x+=(mx*2-camera.position.x)*0.02;
-                camera.position.y+=(-my*1.5-camera.position.y)*0.02;
-                camera.lookAt(0,0,0);
-                renderer.render(scene,camera);
-            }
-            anim();
-            window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
-        } catch(e) {
-            console.log('3D hearts fallback — using CSS hearts only 💖');
+  /* OTP input handling */
+  function handleOtpKey(i, e) {
+    const val = e.target.value.replace(/\D/, "");
+    const next = [...otp]; next[i] = val.slice(-1); setOtp(next);
+    if (val && i < 5) otpRefs.current[i + 1]?.focus();
+    if (e.key === "Backspace" && !otp[i] && i > 0) otpRefs.current[i - 1]?.focus();
+  }
+
+  async function sendOtp() {
+    if (phone.replace(/\D/, "").length < 10) { doShake("Enter a valid 10-digit number"); return; }
+    setErr(""); setLoading(true);
+    const res = await Backend.sendOTP(phone);
+    setLoading(false);
+    if (res.ok) { setOtpSent(true); setResendTimer(30); setTimeout(() => otpRefs.current[0]?.focus(), 100); }
+  }
+
+  async function verifyOtp() {
+    const code = otp.join("");
+    if (code.length < 6) { doShake("Enter all 6 digits"); return; }
+    setErr(""); setLoading(true);
+    const res = await Backend.verifyOTP(phone, code);
+    setLoading(false);
+    if (!res.ok) { doShake(res.error); setOtp(["","","","","",""]); otpRefs.current[0]?.focus(); return; }
+    setSuccess(true);
+    if (props && props.onLoginSuccess) props.onLoginSuccess();
+  }
+
+  async function loginEmail() {
+    if (!email || !password) { doShake("Fill in all fields"); return; }
+    setErr(""); setLoading(true);
+    const res = await Backend.loginEmail(email, password);
+    setLoading(false);
+    if (!res.ok) { doShake(res.error); return; }
+    setSuccess(true);
+    if (props && props.onLoginSuccess) props.onLoginSuccess();
+  }
+
+  /* ── render ─────────────────────────────────────────────────────────────── */
+  return (
+    <div style={{
+      minHeight: "100vh", width: "100%", overflow: "hidden",
+      background: "radial-gradient(ellipse at 30% 20%, #0a2040 0%, #060c1a 60%, #020610 100%)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      fontFamily: "'DM Sans', sans-serif", position: "relative",
+    }}>
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+      <style>{`
+        @keyframes floatBob {
+          0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-28px) scale(1.15);}
         }
+        @keyframes ringPulse {
+          0%{transform:translate(-50%,-50%) scale(.8);opacity:.7;}
+          70%{transform:translate(-50%,-50%) scale(1.3);opacity:0;}
+          100%{transform:translate(-50%,-50%) scale(.8);opacity:0;}
+        }
+        @keyframes logoSplash {
+          0%{transform:scale(0) rotate(-15deg);opacity:0;}
+          60%{transform:scale(1.12) rotate(3deg);opacity:1;}
+          100%{transform:scale(1) rotate(0deg);opacity:1;}
+        }
+        @keyframes logoShrink {
+          0%{transform:scale(1) translateY(0);}
+          100%{transform:scale(0.42) translateY(-82px);}
+        }
+        @keyframes pageReveal {
+          0%{clip-path:circle(5% at 50% 38%);opacity:.4;}
+          100%{clip-path:circle(150% at 50% 38%);opacity:1;}
+        }
+        @keyframes fadeUp {
+          from{opacity:0;transform:translateY(20px);}
+          to{opacity:1;transform:translateY(0);}
+        }
+        @keyframes shimmerText {
+          0%,100%{background-position:0% 50%;}
+          50%{background-position:100% 50%;}
+        }
+        @keyframes gradBtn {
+          0%,100%{background-position:0% 50%;}
+          50%{background-position:100% 50%;}
+        }
+        @keyframes shake {
+          0%,100%{transform:translateX(0);}
+          20%{transform:translateX(-9px);}
+          40%{transform:translateX(9px);}
+          60%{transform:translateX(-5px);}
+          80%{transform:translateX(5px);}
+        }
+        @keyframes dotBounce {
+          0%,80%,100%{transform:scale(.65);opacity:.35;}
+          40%{transform:scale(1);opacity:1;}
+        }
+        @keyframes successPop {
+          0%{transform:scale(0) rotate(-180deg);opacity:0;}
+          70%{transform:scale(1.2) rotate(8deg);}
+          100%{transform:scale(1) rotate(0deg);opacity:1;}
+        }
+        @keyframes orbitA {
+          from{transform:rotate(0deg) translateX(54px) rotate(0deg);}
+          to{transform:rotate(360deg) translateX(54px) rotate(-360deg);}
+        }
+        @keyframes orbitB {
+          from{transform:rotate(180deg) translateX(36px) rotate(-180deg);}
+          to{transform:rotate(540deg) translateX(36px) rotate(-540deg);}
+        }
+        @keyframes scanLine {
+          0%{top:12%;opacity:1;}
+          90%{top:88%;opacity:.7;}
+          100%{top:12%;opacity:1;}
+        }
+        @keyframes otpPop {
+          0%{transform:scale(.7);opacity:0;}
+          70%{transform:scale(1.08);}
+          100%{transform:scale(1);opacity:1;}
+        }
+        .inp {
+          width:100%; background:rgba(255,255,255,0.045);
+          border:1px solid rgba(80,190,220,0.2); border-radius:12px;
+          padding:13px 16px 13px 42px; color:#e8f0ff; font-size:14px;
+          outline:none; box-sizing:border-box; font-family:inherit;
+          transition:border-color .3s,background .3s,box-shadow .3s;
+        }
+        .inp:focus{
+          border-color:rgba(30,200,200,.6);
+          background:rgba(30,200,200,0.07);
+          box-shadow:0 0 0 3px rgba(30,200,200,0.1);
+        }
+        .inp::placeholder{color:rgba(120,170,200,0.42);}
+        .cta {
+          width:100%; padding:14px; border:none; border-radius:12px;
+          color:#fff; font-size:15px; font-weight:500; cursor:pointer;
+          background:linear-gradient(135deg,#1dbba8,#3a9ef0,#1dbba8);
+          background-size:200% 200%;
+          animation:gradBtn 3s ease infinite;
+          transition:transform .2s,box-shadow .2s;
+          font-family:inherit;
+        }
+        .cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(30,200,180,.28);}
+        .cta:active{transform:scale(.98);}
+        .cta:disabled{opacity:.55;cursor:default;}
+        .tab {
+          flex:1; padding:9px; border:none; border-radius:9px;
+          font-size:13px; font-weight:500; cursor:pointer;
+          font-family:inherit; transition:all .25s;
+        }
+        .otp-box {
+          width:40px; height:48px; background:rgba(255,255,255,0.05);
+          border:1px solid rgba(80,190,220,0.25); border-radius:10px;
+          color:#e8f0ff; font-size:20px; font-weight:600; text-align:center;
+          outline:none; font-family:inherit; caret-color:#1dbba8;
+          transition:border-color .3s,box-shadow .3s;
+        }
+        .otp-box:focus{border-color:#1dbba8;box-shadow:0 0 0 3px rgba(29,187,168,.18);}
+        .social-btn {
+          flex:1; padding:10px 8px; background:rgba(255,255,255,0.04);
+          border:1px solid rgba(80,190,220,0.18); border-radius:10px;
+          color:#8bbfd4; font-size:12.5px; cursor:pointer;
+          transition:all .2s; font-family:inherit;
+          display:flex; align-items:center; justify-content:center; gap:6px;
+        }
+        .social-btn:hover{background:rgba(30,200,200,0.1);border-color:rgba(30,200,200,.4);color:#e8f0ff;}
+      `}</style>
 
-        // Floating CSS Hearts
-        setInterval(()=>{const h=document.createElement('div');h.className='float-heart';h.textContent=['💖','💕','💝','💗'][Math.floor(Math.random()*4)];h.style.left=Math.random()*95+'%';h.style.fontSize=(Math.random()*22+14)+'px';h.style.animationDuration=(Math.random()*6+6)+'s';document.getElementById('floatingHearts').appendChild(h);setTimeout(()=>h.remove(),10000);},500);
+      {/* ── floating particles ── */}
+      {phase === "login" && PTS.map(p => (
+        <div key={p.id} style={{
+          position:"absolute", left:`${p.x}%`, top:`${p.y}%`,
+          width:p.s, height:p.s, borderRadius:"50%",
+          background:`rgba(30,190,200,${p.op})`,
+          animation:`floatBob ${p.dur}s ${p.del}s infinite ease-in-out`,
+          pointerEvents:"none",
+        }}/>
+      ))}
 
-        // 5 SEC COUNTDOWN
-        const YOUR_MESSAGE=" I become happy after talking with you!! I want humara bond aisa ban reh !! Iove you so much mere bhaiya jiii ki girlfrienddd😭🎀";
-        let cd=5,cdStarted=false;
-        function startCountdown(){if(cd>0){document.getElementById('countdownDisplay').textContent=cd;cd--;setTimeout(startCountdown,1000);}else{document.getElementById('countdownDisplay').style.display='none';document.getElementById('revealMessage').style.display='block';document.getElementById('revealMessage').textContent=YOUR_MESSAGE;document.getElementById('crackerStatus').style.display='block';document.getElementById('crackerStatus').innerHTML='<p style="font-size:1.5rem;color:var(--gold);">🎆 Happy Birthday Bhabhiii! 🎆</p>';launchFireworks();}}
-        window.addEventListener('scroll',function chk(){const rs=document.getElementById('revealSection');if(rs&&rs.getBoundingClientRect().top<window.innerHeight*0.6&&!cdStarted){cdStarted=true;startCountdown();window.removeEventListener('scroll',chk);}});
+      {/* ── pulse rings (always, behind logo) ── */}
+      {[340,230,140].map((sz,i) => (
+        <div key={i} style={{
+          position:"absolute", left:"50%",
+          top: phase === "login" ? "82px" : "40%",
+          width:sz, height:sz,
+          transform:"translate(-50%,-50%)",
+          borderRadius:"50%",
+          border:`1px solid rgba(30,190,200,${0.06 + i*0.03})`,
+          animation:`ringPulse ${12+i*4}s ${i*2.5}s infinite ease-out`,
+          pointerEvents:"none",
+          transition:"top .9s cubic-bezier(.4,0,.2,1)",
+        }}/>
+      ))}
 
-        // FIREWORKS
-        function launchFireworks(){for(let i=0;i<150;i++){setTimeout(()=>createFirework(Math.random()*window.innerWidth,Math.random()*window.innerHeight*0.6),i*60);}}
-        function createFirework(x,y){const colors=['#ff69b4','#ffd700','#ff1493','#00ffff','#ff4500','#d4a0ff'];for(let i=0;i<40;i++){const p=document.createElement('div');p.className='firework';const angle=(Math.PI*2/40)*i;const vel=Math.random()*160+70;p.style.cssText=`left:${x}px;top:${y}px;background:${colors[Math.floor(Math.random()*colors.length)]};--dx:${Math.cos(angle)*vel}px;--dy:${Math.sin(angle)*vel}px;`;document.body.appendChild(p);setTimeout(()=>p.remove(),2000);}}
+      {/* ── orbiting dots ── */}
+      {phase !== "splash" && (
+        <>
+          <div style={{
+            position:"absolute", left:"50%",
+            top: phase === "login" ? "82px" : "40%",
+            width:0, height:0,
+            animation:"none",
+            transition:"top .9s cubic-bezier(.4,0,.2,1)",
+          }}>
+            <div style={{width:9,height:9,borderRadius:"50%",background:"rgba(30,200,200,.75)",
+              animation:"orbitA 9s linear infinite",position:"absolute",
+              top:0,left:0,marginTop:-4.5,marginLeft:-4.5}}/>
+            <div style={{width:6,height:6,borderRadius:"50%",background:"rgba(58,158,240,.8)",
+              animation:"orbitB 6s linear infinite",position:"absolute",
+              top:0,left:0,marginTop:-3,marginLeft:-3}}/>
+          </div>
+        </>
+      )}
 
-        // STATS COUNTER
-        const statsEl=document.querySelectorAll('.stat-num[data-target]');let statsDone=false;
-        function animStats(){statsEl.forEach(s=>{const t=parseInt(s.getAttribute('data-target')),dur=2000,step=t/(dur/16);let c=0;const u=()=>{c+=step;if(c<t){s.textContent=Math.floor(c);requestAnimationFrame(u);}else s.textContent=t;};u();});}
-        window.addEventListener('scroll',function chk(){const sec=document.querySelector('.stats');if(sec&&sec.getBoundingClientRect().top<window.innerHeight*0.8&&!statsDone){statsDone=true;animStats();window.removeEventListener('scroll',chk);}});
+      {/* ══════════════════════ SPLASH PHASE ══════════════════════ */}
+      {phase === "splash" && (
+        <div style={{
+          display:"flex", flexDirection:"column", alignItems:"center", gap:20,
+          animation: logoIn ? "logoSplash .8s cubic-bezier(.34,1.56,.64,1) forwards" : "none",
+          opacity: logoIn ? undefined : 0,
+        }}>
+          <LogoIcon size={110} />
+          <div style={{
+            background:"linear-gradient(135deg,#1dbba8,#3a9ef0,#1dbba8)",
+            backgroundSize:"200% auto",
+            WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent",
+            fontSize:28, fontWeight:600, animation:"shimmerText 2.5s linear infinite",
+            letterSpacing:.5,
+          }}>Cogniva</div>
+        </div>
+      )}
 
-        // LOVE CARD
-        const cardData=[{photo:'https://i.postimg.cc/Njgwgm78/Untitled-design.jpg',caption:'My Favorite Photo 😍',title:'You Are So Pretty! 💖',message:'Bhabhi apko pta hai ya mera fav photo hai!! I like this photo so much ❤️😍 you are so much pretty in this photo babe!! I fall in love after seeing you!! 😻💓\n\nI love you babe 💖'},{photo:'https://i.postimg.cc/W3Zym16B/Untitled-design-(1).jpg',caption:'My Promise 🤞',title:'I Promise You! 💕',message:'I will never becomee a toxic nanad - i love how mere kidnapper si shakal ke bhaiya turns pookiee when with you 🧿'},{photo:'https://i.postimg.cc/WbZ4DGkH/converted-image.jpg',caption:'Don\'t Overthink 😋',title:'I\'m Here For You! 💖',message:'Do not think too much - mere bhaiyaa apse bht pyaar krte hai ek dum gentlemen mtlb the way he blushes when its about you the way he feels scared from you (even when he is stronger -- aone bhai ki thodi to tareef bnti hai nhi to mereko marengee)'},{photo:'https://i.postimg.cc/MK0vP0p5/Untitled-design-(2).jpg',caption:'Forever Love 💓',title:'Until The End of Time! 💫',message:'I will love you as long as the sun burns in the sky as long as the moon shines its light into the dark night until the raging blue oceans become calm and run dry I will love you until the end of time heheheheeh -ye bhaiya apse khna chahhte haii😻💓'},{photo:'https://i.postimg.cc/J7NrMrVc/Untitled-design-(3).jpg',caption:'My Peace 🦋',title:'You Are My Cutieeee! 🌸',message:'yawr ap merii girlfrienddd bn jaoooo !!! 💖'},{photo:'https://i.postimg.cc/HkRDbR1j/Untitled-design-(4).jpg',caption:'My Special Person 💝',title:'You Changed My Brotherrrs lifeeee us 2 kaudi ke insaan m akal aa gyi! 😭',message:'Tum meri life ki sabse pyaari aur special person ho. Jab se tum meri life mein aayi ho, sab kuch badal gaya hai. I am really lucky, love you so much😭💓'},{photo:'https://i.postimg.cc/MT4QwzCc/Screenshot-2026-05-09-at-12-49-14-PM.jpg',caption:'Can\'t Imagine Without You 😙',title:'You Are My Everything! 🎀',message:'Tumhare sath baat karke mera mood humesha sahi ho jata hai. Pata nahi maine kya achha kiya jo tum mujhe mili, par ab tumhare bina life impossible hai😙🎀'},{photo:'https://i.postimg.cc/Hny65YX4/Screenshot-2026-05-09-at-12-50-15-PM.jpg',caption:'Made With Love 💌',title:'For My Special One! 💎',message:'This card made by Titiksha for some one special - BHabhiiiii !!!! I love you so much Bhabhiiii I really moree moree love you mere bhaiyaaaa jii kii wifey!! 😙💓'}];
-        let currentCard=0;
-        function updateCardModal(){const d=cardData[currentCard];document.getElementById('modalPhoto').src=d.photo;document.getElementById('modalCaption').textContent=d.caption;document.getElementById('modalTitle').textContent=d.title;document.getElementById('modalMessage').textContent=d.message;const dots=document.getElementById('modalDots');dots.innerHTML='';for(let i=0;i<cardData.length;i++){const dot=document.createElement('div');dot.className='nav-dot'+(i===currentCard?' active':'');dot.onclick=()=>{currentCard=i;updateCardModal();};dots.appendChild(dot);}}
-        function openLoveCard(){document.getElementById('loveModalOverlay').classList.add('active');currentCard=0;updateCardModal();}
-        function closeLoveCard(){document.getElementById('loveModalOverlay').classList.remove('active');}
-        function nextCardPhoto(){currentCard=(currentCard+1)%cardData.length;updateCardModal();}
-        function prevCardPhoto(){currentCard=(currentCard-1+cardData.length)%cardData.length;updateCardModal();}
-        document.getElementById('loveModalOverlay').addEventListener('click',function(e){if(e.target===this)closeLoveCard();});
-        document.addEventListener('keydown',function(e){if(document.getElementById('loveModalOverlay').classList.contains('active')){if(e.key==='Escape')closeLoveCard();if(e.key==='ArrowRight')nextCardPhoto();if(e.key==='ArrowLeft')prevCardPhoto();}});
+      {/* ══════════════════════ EXPAND / LOGIN PHASE ══════════════════════ */}
+      {(phase === "expand" || phase === "login") && (
+        <div style={{
+          position:"relative", zIndex:10, width:"100%", maxWidth:390,
+          padding:"0 20px",
+          animation: formIn ? "pageReveal .9s cubic-bezier(.4,0,.2,1) forwards" : "none",
+        }}>
 
-        // Music
-        const audio=document.getElementById('bgMusic'),mt=document.getElementById('musicToggle');
-        function startM(){if(audio.paused){audio.play().then(()=>mt.classList.add('playing')).catch(()=>{});}}
-        mt.addEventListener('click',()=>{if(audio.paused){audio.play();mt.classList.add('playing');}else{audio.pause();mt.classList.remove('playing');}});
-        document.addEventListener('click',startM,{once:true});
-    </script>
+          {/* shrunken logo top */}
+          <div style={{
+            display:"flex", flexDirection:"column", alignItems:"center",
+            marginBottom:20,
+            animation: phase === "login" ? "fadeUp .5s .1s both" : "none",
+          }}>
+            <LogoIcon size={56} />
+            <div style={{
+              marginTop:8, fontSize:20, fontWeight:600,
+              background:"linear-gradient(135deg,#1dbba8,#7de8f0,#3a9ef0)",
+              backgroundSize:"200% auto", WebkitBackgroundClip:"text",
+              WebkitTextFillColor:"transparent", animation:"shimmerText 3s linear infinite",
+            }}>Cogniva</div>
+            <div style={{color:"rgba(120,170,200,.6)", fontSize:12, marginTop:3}}>
+              Your complete health, powered by AI
+            </div>
+          </div>
+
+          {/* welcome */}
+          <div style={{
+            textAlign:"center", marginBottom:22,
+            animation:"fadeUp .5s .25s both",
+          }}>
+            <div style={{color:"#e8f0ff", fontSize:19, fontWeight:500}}>Welcome back 👋</div>
+          </div>
+
+          {/* card */}
+          <div style={{
+            background:"rgba(8,14,34,0.82)",
+            border:"1px solid rgba(30,190,200,0.14)",
+            borderRadius:20, padding:"24px 22px",
+            backdropFilter:"blur(18px)",
+            animation: shake ? "shake .5s ease" : "fadeUp .6s .35s both",
+          }}>
+
+            {success ? <SuccessView /> : (
+              <>
+                {/* tabs */}
+                <div style={{
+                  display:"flex", background:"rgba(255,255,255,0.05)",
+                  borderRadius:11, padding:3, marginBottom:20, gap:3,
+                }}>
+                  {["email","phone"].map(t => (
+                    <button key={t} className="tab" onClick={() => { setTab(t); setErr(""); setOtpSent(false); setOtp(["","","","","",""]); }}
+                      style={{
+                        background: tab===t ? "linear-gradient(135deg,#1dbba8,#3a9ef0)" : "transparent",
+                        color: tab===t ? "#fff" : "rgba(120,170,200,.65)",
+                      }}>
+                      {t === "email" ? "✉ Email" : "📱 Mobile"}
+                    </button>
+                  ))}
+                </div>
+
+                {tab === "email" && (
+                  <EmailForm
+                    email={email} setEmail={setEmail}
+                    password={password} setPassword={setPassword}
+                    showPw={showPw} setShowPw={setShowPw}
+                    focused={focused} setFocused={setFocused}
+                    loading={loading} onSubmit={loginEmail}
+                  />
+                )}
+                {tab === "phone" && (
+                  <PhoneForm
+                    phone={phone} setPhone={setPhone}
+                    otp={otp} otpRefs={otpRefs}
+                    otpSent={otpSent} loading={loading}
+                    resendTimer={resendTimer}
+                    focused={focused} setFocused={setFocused}
+                    handleOtpKey={handleOtpKey}
+                    onSend={sendOtp} onVerify={verifyOtp}
+                    onResend={() => { setOtp(["","","","","",""]); sendOtp(); }}
+                  />
+                )}
+
+                {err && (
+                  <div style={{
+                    marginTop:12, background:"rgba(224,96,126,0.12)",
+                    border:"1px solid rgba(224,96,126,0.3)", borderRadius:9,
+                    padding:"9px 12px", color:"#f08090", fontSize:12.5, textAlign:"center",
+                  }}>{err}</div>
+                )}
+
+                {/* divider */}
+                <div style={{display:"flex",alignItems:"center",gap:10,margin:"18px 0 14px"}}>
+                  <div style={{flex:1,height:".5px",background:"rgba(30,190,200,0.13)"}}/>
+                  <span style={{color:"rgba(120,170,200,.4)",fontSize:11.5}}>or continue with</span>
+                  <div style={{flex:1,height:".5px",background:"rgba(30,190,200,0.13)"}}/>
+                </div>
+
+                {/* social */}
+                <div style={{display:"flex",gap:9}}>
+                  <button className="social-btn"><span>G</span> Google</button>
+                  <button className="social-btn"><span>🍎</span> Apple</button>
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* footer */}
+          <div style={{textAlign:"center",marginTop:18,animation:"fadeUp .5s .8s both"}}>
+            <span style={{color:"rgba(120,170,200,.45)",fontSize:13}}>New here? </span>
+            <span style={{color:"#1dbba8",fontSize:13,fontWeight:500,cursor:"pointer"}}>Create account →</span>
+          </div>
+          <div style={{textAlign:"center",marginTop:9,animation:"fadeUp .5s 1s both"}}>
+            <span style={{color:"rgba(100,140,180,.32)",fontSize:11}}>
+              🔒 256-bit encrypted · HIPAA compliant
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ─── Logo component ────────────────────────────────────────────────────────── */
+function LogoIcon({ size = 80 }) {
+  const r = size * 0.22;
+  return (
+    <div style={{
+      width:size, height:size, borderRadius:size*0.26,
+      background:"linear-gradient(135deg,#1dbba8 0%,#3a9ef0 100%)",
+      display:"flex", alignItems:"center", justifyContent:"center",
+      boxShadow:`0 0 ${size*.4}px rgba(30,190,200,0.3)`,
+      position:"relative", flexShrink:0,
+    }}>
+      {/* the bold C from the logo */}
+      <div style={{
+        width:size*.52, height:size*.52, borderRadius:"50%",
+        border:`${size*.1}px solid #fff`,
+        borderRightColor:"transparent",
+        transform:"rotate(-30deg) scaleX(1.15)",
+      }}/>
+    </div>
+  );
+}
+
+/* ─── Email form ────────────────────────────────────────────────────────────── */
+function EmailForm({ email, setEmail, password, setPassword, showPw, setShowPw, focused, setFocused, loading, onSubmit }) {
+  return (
+    <div style={{animation:"fadeUp .4s ease both"}}>
+      <div style={{marginBottom:13, position:"relative"}}>
+        <span style={{position:"absolute",left:14,top:"50%",transform:"translateY(-50%)",
+          fontSize:15, color: focused==="em" ? "#1dbba8" : "rgba(100,150,190,.4)",
+          transition:"color .2s", pointerEvents:"none"}}>✉</span>
+        <input className="inp" type="email" placeholder="Email address"
+          value={email} onChange={e=>setEmail(e.target.value)}
+          onFocus={()=>setFocused("em")} onBlur={()=>setFocused(null)}/>
+      </div>
+      <div style={{marginBottom:6, position:"relative"}}>
+        <span style={{position:"absolute",left:14,top:"50%",transform:"translateY(-50%)",
+          fontSize:15, color: focused==="pw" ? "#1dbba8" : "rgba(100,150,190,.4)",
+          transition:"color .2s", pointerEvents:"none"}}>🔒</span>
+        <input className="inp" type={showPw?"text":"password"} placeholder="Password"
+          value={password} onChange={e=>setPassword(e.target.value)}
+          onFocus={()=>setFocused("pw")} onBlur={()=>setFocused(null)}
+          style={{paddingRight:44}}/>
+        <button onClick={()=>setShowPw(s=>!s)} style={{
+          position:"absolute",right:13,top:"50%",transform:"translateY(-50%)",
+          background:"none",border:"none",cursor:"pointer",
+          color:"rgba(100,150,190,.45)",fontSize:14,padding:0,
+        }}>{showPw?"🙈":"👁"}</button>
+      </div>
+      <div style={{textAlign:"right",marginBottom:18}}>
+        <span style={{color:"#1dbba8",fontSize:12,cursor:"pointer",opacity:.8}}>Forgot password?</span>
+      </div>
+      <button className="cta" onClick={onSubmit} disabled={loading}>
+        {loading ? <Dots /> : "Sign in →"}
+      </button>
+    </div>
+  );
+}
+
+/* ─── Phone / OTP form ──────────────────────────────────────────────────────── */
+function PhoneForm({ phone, setPhone, otp, otpRefs, otpSent, loading, resendTimer, focused, setFocused, handleOtpKey, onSend, onVerify, onResend }) {
+  return (
+    <div style={{animation:"fadeUp .4s ease both"}}>
+      <div style={{marginBottom:13, position:"relative"}}>
+        {/* country prefix */}
+        <div style={{
+          position:"absolute", left:12, top:"50%", transform:"translateY(-50%)",
+          color:"#1dbba8", fontSize:13, fontWeight:500, pointerEvents:"none",
+          display:"flex", alignItems:"center", gap:4,
+        }}>🇮🇳 +91</div>
+        <input className="inp"
+          style={{paddingLeft:70}}
+          type="tel" placeholder="Mobile number"
+          value={phone} onChange={e=>setPhone(e.target.value.replace(/\D/,"").slice(0,10))}
+          onFocus={()=>setFocused("ph")} onBlur={()=>setFocused(null)}
+          disabled={otpSent}/>
+      </div>
+
+      {!otpSent ? (
+        <button className="cta" onClick={onSend} disabled={loading}>
+          {loading ? <Dots /> : "Send OTP →"}
+        </button>
+      ) : (
+        <>
+          <div style={{
+            textAlign:"center", color:"rgba(30,190,180,.7)", fontSize:12.5, marginBottom:16,
+            animation:"fadeUp .4s ease both",
+          }}>
+            OTP sent to +91 {phone} ·{" "}
+            <span style={{color:"#e8f0ff",fontWeight:500}}>Check console for demo code</span>
+          </div>
+
+          {/* OTP boxes */}
+          <div style={{
+            display:"flex", gap:8, justifyContent:"center", marginBottom:20,
+            animation:"otpPop .5s cubic-bezier(.34,1.56,.64,1) both",
+          }}>
+            {otp.map((v,i) => (
+              <input key={i} className="otp-box"
+                ref={el=>otpRefs.current[i]=el}
+                type="text" inputMode="numeric" maxLength={1}
+                value={v}
+                onChange={e=>handleOtpKey(i,e)}
+                onKeyDown={e=>{ if(e.key==="Backspace"&&!otp[i]&&i>0) otpRefs.current[i-1]?.focus(); }}
+              />
+            ))}
+          </div>
+
+          <button className="cta" onClick={onVerify} disabled={loading}>
+            {loading ? <Dots /> : "Verify & Sign in →"}
+          </button>
+
+          <div style={{textAlign:"center",marginTop:12}}>
+            {resendTimer > 0 ? (
+              <span style={{color:"rgba(120,170,200,.45)",fontSize:12.5}}>
+                Resend in {resendTimer}s
+              </span>
+            ) : (
+              <span onClick={onResend}
+                style={{color:"#1dbba8",fontSize:12.5,cursor:"pointer",fontWeight:500}}>
+                Resend OTP
+              </span>
+            )}
+            {" · "}
+            <span onClick={()=>{ }} style={{color:"rgba(120,170,200,.45)",fontSize:12.5,cursor:"pointer"}}>
+              Change number
+            </span>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ─── Success view ──────────────────────────────────────────────────────────── */
+function SuccessView() {
+  return (
+    <div style={{textAlign:"center",padding:"20px 0"}}>
+      <div style={{
+        width:62,height:62,
+        background:"linear-gradient(135deg,rgba(29,187,168,.2),rgba(58,158,240,.2))",
+        border:"2px solid #1dbba8", borderRadius:"50%",
+        margin:"0 auto 14px",
+        display:"flex",alignItems:"center",justifyContent:"center",
+        fontSize:26, animation:"successPop .7s cubic-bezier(.34,1.56,.64,1) forwards",
+      }}>✓</div>
+      <div style={{color:"#e8f0ff",fontSize:16,fontWeight:500,marginBottom:4}}>You're in!</div>
+      <div style={{color:"rgba(120,170,200,.6)",fontSize:13}}>Redirecting to your dashboard…</div>
+      <div style={{
+        marginTop:16, height:2, borderRadius:2,
+        background:"linear-gradient(90deg,#1dbba8,#3a9ef0)",
+        animation:"gradBtn 1.5s linear infinite", backgroundSize:"200% 100%",
+      }}/>
+    </div>
+  );
+}
+
+/* ─── Loading dots ──────────────────────────────────────────────────────────── */
+function Dots() {
+  return (
+    <span style={{display:"flex",alignItems:"center",justifyContent:"center",gap:5}}>
+      {[0,1,2].map(i=>(
+        <span key={i} style={{
+          width:7,height:7,borderRadius:"50%",background:"#fff",display:"inline-block",
+          animation:`dotBounce 1.2s ${i*.2}s infinite ease-in-out`,
+        }}/>
+      ))}
+    </span>
+  );
+}
+
+
+    /* ════════════════════════════════════════════════════════
+       MAIN APP
+    ════════════════════════════════════════════════════════ */
+    
+const C = {
+  bg: "#07091a",
+  surface: "#0d1228",
+  card: "#111830",
+  border: "#1e2a50",
+  blue: "#4f8ef7",
+  purple: "#7c5af7",
+  teal: "#1dbe88",
+  pink: "#e0607e",
+  amber: "#f5a623",
+  text: "#e8f0ff",
+  muted: "#5b7ab8",
+  faint: "#1a2440",
+};
+
+const NAV = [
+  { icon: "🏠", label: "Home" },
+  { icon: "📋", label: "Reports" },
+  { icon: "🎬", label: "Reels" },
+  { icon: "🎓", label: "Learn" },
+  { icon: "🤖", label: "AI Chat" },
+  { icon: "📅", label: "Plan" },
+  { icon: "👤", label: "Profile" },
+];
+
+const QUICK = [
+  { icon: "📄", label: "Doctor Reports", sub: "3 new reports", color: C.blue, bg: "#0d1e45" },
+  { icon: "🔬", label: "Scan Analysis", sub: "Upload & analyse", color: C.purple, bg: "#1a0e3d" },
+  { icon: "📊", label: "Health Plan", sub: "View your plan", color: C.teal, bg: "#062a28" },
+  { icon: "💊", label: "Reminders", sub: "2 due today", color: C.pink, bg: "#2d0e24" },
+];
+
+const VITALS = [
+  { icon: "❤️", label: "Heart Rate", value: "72", unit: "bpm", trend: "Normal" },
+  { icon: "🩸", label: "Blood Sugar", value: "98", unit: "mg/dL", trend: "Good" },
+  { icon: "💨", label: "SpO2", value: "98", unit: "%", trend: "Great" },
+];
+
+const REMINDERS = [
+  { name: "Vitamin D — 1 tablet", time: "8:00 AM · With breakfast", color: C.blue, done: true },
+  { name: "Blood pressure check", time: "1:00 PM · Afternoon", color: C.purple, done: false },
+  { name: "Evening walk — 30 min", time: "6:00 PM · Outdoors", color: C.teal, done: false },
+];
+
+const MESSAGES = [
+  { from: "ai", text: "Hi! I'm your Cogniva AI health assistant. Ask me about your reports, scans, symptoms, or health plan. 🩺" },
+  { from: "user", text: "What does my latest blood report say?" },
+  { from: "ai", text: "Your latest blood report from May 8 shows all key markers within normal range. Hemoglobin: 13.8 g/dL ✅, Blood sugar fasting: 98 mg/dL ✅, Cholesterol: 172 mg/dL ✅. Overall you're looking healthy!" },
+];
+
+const PLAN = [
+  { time: "7:00 AM", task: "Morning walk — 20 min", category: "Exercise", color: C.teal },
+  { time: "8:00 AM", task: "Vitamin D + Omega 3", category: "Medication", color: C.blue },
+  { time: "1:00 PM", task: "Blood pressure check", category: "Monitoring", color: C.purple },
+  { time: "3:00 PM", task: "Hydration reminder — 500ml", category: "Lifestyle", color: C.pink },
+  { time: "7:00 PM", task: "Light dinner — low carb", category: "Diet", color: C.teal },
+  { time: "9:30 PM", task: "Sleep routine — no screens", category: "Lifestyle", color: C.muted },
+];
+
+const REPORTS = [
+  { name: "Blood Test Report", date: "May 8, 2026", status: "Normal", statusColor: C.teal, icon: "🧪" },
+  { name: "Chest X-Ray Scan", date: "May 2, 2026", status: "Review needed", statusColor: C.pink, icon: "🫁" },
+  { name: "ECG Report", date: "Apr 28, 2026", status: "Normal", statusColor: C.teal, icon: "💓" },
+  { name: "MRI Brain Scan", date: "Apr 15, 2026", status: "Normal", statusColor: C.teal, icon: "🧠" },
+];
+
+const REELS = [
+  {
+    id: 1, title: "What happens to your body during a heart attack?",
+    author: "Dr. Meera Kapoor", role: "Cardiologist",
+    likes: "24.1K", comments: "318", shares: "1.2K",
+    tags: ["Cardiology", "Heart Health"],
+    gradient: "linear-gradient(160deg, #0d1e45 0%, #1a0530 100%)",
+    accent: C.pink, icon: "❤️", duration: "1:42",
+    tip: "Chest pain radiating to the left arm is one of the earliest signs. Time is muscle — call emergency services immediately.",
+  },
+  {
+    id: 2, title: "How does insulin resistance actually develop?",
+    author: "Dr. Rajiv Sharma", role: "Endocrinologist",
+    likes: "18.4K", comments: "221", shares: "894",
+    tags: ["Diabetes", "Metabolism"],
+    gradient: "linear-gradient(160deg, #062a28 0%, #0a1e10 100%)",
+    accent: C.teal, icon: "🩸", duration: "2:05",
+    tip: "Excess visceral fat around organs disrupts insulin signalling over time — even in people who don't look overweight.",
+  },
+  {
+    id: 3, title: "Reading an ECG in 60 seconds — basics",
+    author: "Dr. Ananya Singh", role: "Internal Medicine",
+    likes: "31.7K", comments: "512", shares: "2.4K",
+    tags: ["ECG", "Diagnostics"],
+    gradient: "linear-gradient(160deg, #1a0e3d 0%, #0a0730 100%)",
+    accent: C.purple, icon: "💓", duration: "0:58",
+    tip: "P-wave, QRS complex, T-wave — each represents a distinct electrical event. Abnormalities in shape and timing pinpoint the issue.",
+  },
+  {
+    id: 4, title: "Signs your kidneys are struggling",
+    author: "Dr. Priya Nair", role: "Nephrologist",
+    likes: "14.8K", comments: "187", shares: "730",
+    tags: ["Kidneys", "Warning Signs"],
+    gradient: "linear-gradient(160deg, #2d0e24 0%, #1a0515 100%)",
+    accent: C.pink, icon: "🫘", duration: "1:28",
+    tip: "Foamy urine, swelling in ankles, and persistent fatigue can be early kidney distress signals that are often ignored.",
+  },
+];
+
+const CASES = [
+  {
+    id: 1, title: "47-year-old male, sudden chest pain",
+    specialty: "Cardiology", difficulty: "Intermediate",
+    tags: ["ECG", "Troponin", "ACS"], color: C.pink, bg: "#2d0e24",
+    vitals: { bp: "148/92 mmHg", hr: "104 bpm", spo2: "94%", temp: "37.2°C" },
+    summary: "Patient presents with 3-hour history of crushing central chest pain radiating to left jaw. Diaphoretic, pale. No prior cardiac history. Smoker, 25 pack-years.",
+    findings: ["ECG: ST elevation in leads II, III, aVF", "Troponin I: 2.4 ng/mL (elevated)", "CXR: Mild pulmonary congestion"],
+    question: "What is the most likely diagnosis and immediate management?",
+    answer: "Inferior STEMI. Immediate PCI, dual antiplatelet therapy (aspirin + ticagrelor), anticoagulation with heparin. Activate cath lab.",
+  },
+  {
+    id: 2, title: "28-year-old female, fatigue & weight gain",
+    specialty: "Endocrinology", difficulty: "Beginner",
+    tags: ["Thyroid", "TFTs", "Hormones"], color: C.teal, bg: "#062a28",
+    vitals: { bp: "110/70 mmHg", hr: "58 bpm", spo2: "98%", temp: "36.4°C" },
+    summary: "6-month history of unexplained fatigue, constipation, hair loss, and 6kg weight gain. No changes in diet. Cold intolerance. Mildly depressed mood.",
+    findings: ["TSH: 12.4 mIU/L (elevated)", "Free T4: 7.2 pmol/L (low)", "Anti-TPO antibodies: positive"],
+    question: "What condition does this presentation suggest and how would you manage it?",
+    answer: "Hashimoto's hypothyroidism. Start levothyroxine, dose guided by TSH. Monitor every 6–8 weeks initially. Lifestyle counselling.",
+  },
+  {
+    id: 3, title: "65-year-old, sudden slurred speech",
+    specialty: "Neurology", difficulty: "Advanced",
+    tags: ["Stroke", "CT", "tPA"], color: C.blue, bg: "#0d1e45",
+    vitals: { bp: "182/110 mmHg", hr: "88 bpm", spo2: "96%", temp: "37.0°C" },
+    summary: "Sudden onset slurred speech and right-sided weakness 90 minutes ago. History of atrial fibrillation, not anticoagulated. NIHSS score: 14.",
+    findings: ["CT head: No haemorrhage", "CT angiogram: Left MCA occlusion", "Blood glucose: 6.2 mmol/L"],
+    question: "Is this patient eligible for thrombolysis? What is your management plan?",
+    answer: "Yes — within 4.5hr window, no haemorrhage on CT. Give IV alteplase. Consider mechanical thrombectomy given large vessel occlusion. ICU monitoring.",
+  },
+];
+
+// ── Home ──────────────────────────────────────────────────────────────────────
+function Home() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { setTimeout(() => setVisible(true), 50); }, []);
+  return (
+    <div style={{ padding: "0 0 20px", opacity: visible ? 1 : 0, transition: "opacity 0.4s" }}>
+      <div style={{ padding: "14px 20px 10px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div>
+          <div style={{ color: C.muted, fontSize: 12 }}>Good morning,</div>
+          <div style={{ color: C.text, fontSize: 20, fontWeight: 600 }}>Aryan 👋</div>
+        </div>
+        <div style={{ display: "flex", gap: 10 }}>
+          {["🔔", "👤"].map((e, i) => (
+            <div key={i} style={{ width: 36, height: 36, background: C.surface, borderRadius: 10, border: `0.5px solid ${C.border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, cursor: "pointer" }}>{e}</div>
+          ))}
+        </div>
+      </div>
+      <div style={{ margin: "6px 20px 16px", background: C.surface, borderRadius: 12, border: `0.5px solid ${C.border}`, display: "flex", alignItems: "center", gap: 8, padding: "10px 14px" }}>
+        <span style={{ fontSize: 15 }}>🔍</span>
+        <span style={{ color: "#4a6090", fontSize: 13 }}>Search symptoms, reports, plans...</span>
+      </div>
+      <div style={{ padding: "0 20px", marginBottom: 6 }}>
+        <div style={{ fontSize: 11, color: C.muted, letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 10 }}>AI Assistant</div>
+        <div style={{ background: "linear-gradient(135deg, #1a2f6e 0%, #1a1a4e 100%)", borderRadius: 18, padding: 16, border: `0.5px solid #2a4090`, position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", top: -30, right: -30, width: 100, height: 100, background: C.blue, opacity: 0.1, borderRadius: "50%" }} />
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
+            <div style={{ background: "rgba(79,142,247,0.2)", border: "0.5px solid rgba(79,142,247,0.4)", borderRadius: 20, padding: "3px 10px", display: "flex", alignItems: "center", gap: 5 }}>
+              <span style={{ fontSize: 11 }}>✨</span>
+              <span style={{ color: C.blue, fontSize: 11, fontWeight: 500 }}>Powered by AI</span>
+            </div>
+            <div style={{ width: 36, height: 36, background: "rgba(79,142,247,0.15)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🤖</div>
+          </div>
+          <div style={{ color: C.text, fontSize: 15, fontWeight: 500, marginBottom: 4 }}>Your Health Assistant</div>
+          <div style={{ color: "#8ba4d4", fontSize: 12, lineHeight: 1.5 }}>Ask me anything about your reports, scans, or health plan.</div>
+          <div style={{ marginTop: 12, background: C.blue, borderRadius: 10, padding: "8px 14px", display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
+            <span style={{ color: "#fff", fontSize: 12, fontWeight: 500 }}>Start chatting</span>
+            <span style={{ color: "#fff", fontSize: 13 }}>→</span>
+          </div>
+        </div>
+      </div>
+      <div style={{ padding: "16px 20px 0" }}>
+        <div style={{ fontSize: 11, color: C.muted, letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 10 }}>Quick Access</div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+          {QUICK.map((q, i) => (
+            <div key={i} style={{ background: q.bg, borderRadius: 14, padding: "14px 12px", border: `0.5px solid ${q.color}22`, cursor: "pointer", transition: "transform 0.15s" }}
+              onMouseEnter={e => e.currentTarget.style.transform = "scale(1.03)"}
+              onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}>
+              <div style={{ width: 32, height: 32, borderRadius: 9, background: `${q.color}22`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 8, fontSize: 17 }}>{q.icon}</div>
+              <div style={{ color: C.text, fontSize: 12, fontWeight: 500, marginBottom: 2 }}>{q.label}</div>
+              <div style={{ color: C.muted, fontSize: 10 }}>{q.sub}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ padding: "16px 20px 0" }}>
+        <div style={{ fontSize: 11, color: C.muted, letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 10 }}>Today's Vitals</div>
+        <div style={{ display: "flex", gap: 10 }}>
+          {VITALS.map((v, i) => (
+            <div key={i} style={{ flex: 1, background: C.surface, borderRadius: 12, padding: "10px 8px", border: `0.5px solid ${C.border}` }}>
+              <div style={{ fontSize: 10, color: C.muted, marginBottom: 4 }}>{v.icon} {v.label}</div>
+              <div style={{ color: C.text, fontSize: 14, fontWeight: 600 }}>{v.value} <span style={{ color: C.muted, fontSize: 10 }}>{v.unit}</span></div>
+              <div style={{ color: C.teal, fontSize: 10, marginTop: 2 }}>↑ {v.trend}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ padding: "16px 20px 0" }}>
+        <div style={{ fontSize: 11, color: C.muted, letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 10 }}>Reminders</div>
+        <div style={{ background: C.surface, borderRadius: 14, border: `0.5px solid ${C.border}`, overflow: "hidden" }}>
+          {REMINDERS.map((r, i) => (
+            <div key={i} style={{ padding: "10px 14px", display: "flex", alignItems: "center", gap: 10, borderTop: i > 0 ? `0.5px solid ${C.border}` : "none" }}>
+              <div style={{ width: 8, height: 8, borderRadius: "50%", background: r.color, flexShrink: 0 }} />
+              <div style={{ flex: 1 }}>
+                <div style={{ color: "#c8d8f4", fontSize: 12, fontWeight: 500 }}>{r.name}</div>
+                <div style={{ color: C.muted, fontSize: 10 }}>{r.time}</div>
+              </div>
+              <div style={{ width: 22, height: 22, borderRadius: 6, background: `${r.color}22`, border: `0.5px solid ${r.color}55`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>
+                {r.done ? "✓" : "🕐"}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Reports ───────────────────────────────────────────────────────────────────
+function Reports() {
+  return (
+    <div style={{ padding: "14px 20px 20px" }}>
+      <div style={{ color: C.text, fontSize: 18, fontWeight: 600, marginBottom: 4 }}>Reports & Scans</div>
+      <div style={{ color: C.muted, fontSize: 12, marginBottom: 18 }}>All your medical documents in one place</div>
+      <div style={{ background: "linear-gradient(135deg, #1a2f6e, #1a1a4e)", borderRadius: 16, padding: 16, marginBottom: 18, border: `0.5px solid #2a4090` }}>
+        <div style={{ color: C.blue, fontSize: 12, marginBottom: 6 }}>✨ AI Scan Analyser</div>
+        <div style={{ color: C.text, fontSize: 14, fontWeight: 500, marginBottom: 4 }}>Upload a scan or report</div>
+        <div style={{ color: "#8ba4d4", fontSize: 11, marginBottom: 12 }}>Instant AI analysis of X-rays, MRIs, blood tests & more</div>
+        <div style={{ background: `${C.blue}22`, border: `1px dashed ${C.blue}66`, borderRadius: 10, padding: 14, textAlign: "center", cursor: "pointer" }}>
+          <div style={{ fontSize: 22, marginBottom: 4 }}>📁</div>
+          <div style={{ color: C.blue, fontSize: 12 }}>Tap to upload file</div>
+        </div>
+      </div>
+      <div style={{ fontSize: 11, color: C.muted, letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 10 }}>Recent Reports</div>
+      {REPORTS.map((r, i) => (
+        <div key={i} style={{ background: C.surface, borderRadius: 12, padding: "12px 14px", marginBottom: 10, border: `0.5px solid ${C.border}`, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
+          <div style={{ width: 40, height: 40, background: C.faint, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>{r.icon}</div>
+          <div style={{ flex: 1 }}>
+            <div style={{ color: C.text, fontSize: 13, fontWeight: 500 }}>{r.name}</div>
+            <div style={{ color: C.muted, fontSize: 11 }}>{r.date}</div>
+          </div>
+          <div style={{ background: `${r.statusColor}22`, border: `0.5px solid ${r.statusColor}55`, borderRadius: 20, padding: "3px 10px", color: r.statusColor, fontSize: 11 }}>{r.status}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ── Reels ─────────────────────────────────────────────────────────────────────
+function Reels() {
+  const [current, setCurrent] = useState(0);
+  const [liked, setLiked] = useState({});
+  const [saved, setSaved] = useState({});
+  const [showTip, setShowTip] = useState(false);
+  const reel = REELS[current];
+  useEffect(() => { setShowTip(false); }, [current]);
+
+  return (
+    <div style={{ position: "relative", height: 620, background: C.bg, overflow: "hidden" }}>
+      <div style={{ position: "absolute", inset: 0, background: reel.gradient, display: "flex", flexDirection: "column" }}>
+
+        {/* Top bar */}
+        <div style={{ padding: "12px 16px 8px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ color: C.text, fontSize: 15, fontWeight: 600 }}>Health Reels</div>
+          <div style={{ background: `${reel.accent}22`, border: `0.5px solid ${reel.accent}55`, borderRadius: 20, padding: "3px 10px", color: reel.accent, fontSize: 11 }}>🎬 Live</div>
+        </div>
+
+        {/* Progress bar */}
+        <div style={{ display: "flex", gap: 4, padding: "0 16px 14px" }}>
+          {REELS.map((_, i) => (
+            <div key={i} onClick={() => setCurrent(i)} style={{ flex: 1, height: 2.5, borderRadius: 2, background: i === current ? reel.accent : `${C.muted}44`, cursor: "pointer", transition: "background 0.3s" }} />
+          ))}
+        </div>
+
+        {/* Centre content */}
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 22px" }}>
+          <div style={{ width: 88, height: 88, background: `${reel.accent}18`, border: `1.5px solid ${reel.accent}44`, borderRadius: 28, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 42, marginBottom: 18 }}>
+            {reel.icon}
+          </div>
+          <div style={{ color: C.text, fontSize: 16, fontWeight: 600, textAlign: "center", lineHeight: 1.4, marginBottom: 10 }}>{reel.title}</div>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", marginBottom: 14 }}>
+            {reel.tags.map((t, i) => (
+              <div key={i} style={{ background: `${reel.accent}20`, border: `0.5px solid ${reel.accent}44`, borderRadius: 20, padding: "3px 10px", color: reel.accent, fontSize: 11 }}>{t}</div>
+            ))}
+          </div>
+          <div style={{ color: C.muted, fontSize: 12, marginBottom: 10 }}>{reel.duration} · tap ▶ to watch</div>
+          <div style={{ width: 50, height: 50, background: reel.accent, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: 20, marginBottom: 16 }}>▶</div>
+
+          {/* Tip card */}
+          <div onClick={() => setShowTip(s => !s)} style={{ background: `${C.surface}cc`, border: `0.5px solid ${C.border}`, borderRadius: 12, padding: "10px 14px", width: "100%", cursor: "pointer" }}>
+            <div style={{ color: reel.accent, fontSize: 11, fontWeight: 500, marginBottom: showTip ? 6 : 0 }}>💡 Key tip {showTip ? "▲" : "▼"}</div>
+            {showTip && <div style={{ color: C.text, fontSize: 12, lineHeight: 1.6 }}>{reel.tip}</div>}
+          </div>
+        </div>
+
+        {/* Author + action buttons */}
+        <div style={{ padding: "10px 16px 12px", display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ width: 32, height: 32, background: `${reel.accent}22`, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, border: `1px solid ${reel.accent}44` }}>👩‍⚕️</div>
+            <div>
+              <div style={{ color: C.text, fontSize: 12, fontWeight: 500 }}>{reel.author}</div>
+              <div style={{ color: C.muted, fontSize: 10 }}>{reel.role}</div>
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: 16 }}>
+            {[
+              { icon: liked[reel.id] ? "❤️" : "🤍", count: reel.likes, fn: () => setLiked(s => ({ ...s, [reel.id]: !s[reel.id] })) },
+              { icon: "💬", count: reel.comments, fn: () => {} },
+              { icon: saved[reel.id] ? "🔖" : "📌", count: "", fn: () => setSaved(s => ({ ...s, [reel.id]: !s[reel.id] })) },
+            ].map((b, i) => (
+              <div key={i} onClick={b.fn} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, cursor: "pointer" }}>
+                <span style={{ fontSize: 20 }}>{b.icon}</span>
+                {b.count && <span style={{ color: C.text, fontSize: 10 }}>{b.count}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Prev / Next */}
+        <div style={{ display: "flex", justifyContent: "space-between", padding: "0 16px 16px" }}>
+          <button onClick={() => setCurrent(c => Math.max(0, c - 1))} disabled={current === 0}
+            style={{ background: `${C.surface}aa`, border: `0.5px solid ${C.border}`, borderRadius: 10, padding: "6px 16px", color: current === 0 ? C.muted : C.text, fontSize: 12, cursor: current === 0 ? "default" : "pointer" }}>← Prev</button>
+          <button onClick={() => setCurrent(c => Math.min(REELS.length - 1, c + 1))} disabled={current === REELS.length - 1}
+            style={{ background: reel.accent, border: "none", borderRadius: 10, padding: "6px 18px", color: "#fff", fontSize: 12, cursor: current === REELS.length - 1 ? "default" : "pointer", opacity: current === REELS.length - 1 ? 0.4 : 1 }}>Next →</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── MedLearn ──────────────────────────────────────────────────────────────────
+function MedLearn() {
+  const [activeCase, setActiveCase] = useState(null);
+  const [revealed, setRevealed] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiHint, setAiHint] = useState("");
+
+  const openCase = c => { setActiveCase(c); setRevealed(false); setAiHint(""); };
+  const closeCase = () => { setActiveCase(null); setRevealed(false); setAiHint(""); };
+
+  const getHint = async () => {
+    setAiLoading(true); setAiHint("");
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1000,
+          system: "You are a clinical teaching assistant helping medical students work through real-world anonymised cases. Give a Socratic hint — don't give the answer directly. Point them toward the right pathophysiology and key investigations. Keep it under 80 words, use bullet points.",
+          messages: [{ role: "user", content: `Case: ${activeCase.title}\nSummary: ${activeCase.summary}\nFindings: ${activeCase.findings.join(", ")}\nQuestion: ${activeCase.question}\n\nGive me a teaching hint without revealing the full answer.` }]
+        })
+      });
+      const data = await res.json();
+      setAiHint(data.content?.[0]?.text || "Couldn't load hint.");
+    } catch { setAiHint("Connection error — try again."); }
+    setAiLoading(false);
+  };
+
+  if (activeCase) return (
+    <div style={{ padding: "14px 18px 24px" }}>
+      <button onClick={closeCase} style={{ background: C.surface, border: `0.5px solid ${C.border}`, borderRadius: 8, padding: "5px 12px", color: C.muted, fontSize: 12, cursor: "pointer", marginBottom: 14 }}>← Back</button>
+
+      <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
+        {activeCase.tags.map((t, i) => (
+          <div key={i} style={{ background: `${activeCase.color}22`, border: `0.5px solid ${activeCase.color}55`, borderRadius: 20, padding: "2px 10px", color: activeCase.color, fontSize: 11 }}>{t}</div>
+        ))}
+        <div style={{ background: `${C.amber}22`, border: `0.5px solid ${C.amber}55`, borderRadius: 20, padding: "2px 10px", color: C.amber, fontSize: 11 }}>🔒 Anonymised</div>
+      </div>
+
+      <div style={{ color: C.text, fontSize: 16, fontWeight: 600, marginBottom: 3, lineHeight: 1.4 }}>{activeCase.title}</div>
+      <div style={{ color: activeCase.color, fontSize: 12, marginBottom: 14 }}>{activeCase.specialty} · {activeCase.difficulty}</div>
+
+      <div style={{ fontSize: 11, color: C.muted, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 8 }}>Vitals on admission</div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 14 }}>
+        {Object.entries(activeCase.vitals).map(([k, v]) => (
+          <div key={k} style={{ background: C.surface, borderRadius: 10, padding: "8px 10px", border: `0.5px solid ${C.border}` }}>
+            <div style={{ color: C.muted, fontSize: 10, textTransform: "uppercase", marginBottom: 2 }}>{k === "spo2" ? "SpO2" : k === "hr" ? "Heart rate" : k === "bp" ? "BP" : "Temp"}</div>
+            <div style={{ color: C.text, fontSize: 13, fontWeight: 500 }}>{v}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ fontSize: 11, color: C.muted, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 8 }}>Clinical presentation</div>
+      <div style={{ background: C.surface, borderRadius: 12, padding: "12px 14px", border: `0.5px solid ${C.border}`, color: C.text, fontSize: 13, lineHeight: 1.7, marginBottom: 14 }}>{activeCase.summary}</div>
+
+      <div style={{ fontSize: 11, color: C.muted, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 8 }}>Key findings</div>
+      <div style={{ background: C.surface, borderRadius: 12, padding: "12px 14px", border: `0.5px solid ${C.border}`, marginBottom: 14 }}>
+        {activeCase.findings.map((f, i) => (
+          <div key={i} style={{ color: C.text, fontSize: 13, padding: "4px 0", borderBottom: i < activeCase.findings.length - 1 ? `0.5px solid ${C.border}` : "none", display: "flex", gap: 8 }}>
+            <span style={{ color: activeCase.color }}>•</span>{f}
+          </div>
+        ))}
+      </div>
+
+      <div style={{ background: `${activeCase.color}12`, border: `0.5px solid ${activeCase.color}44`, borderRadius: 12, padding: "12px 14px", marginBottom: 14 }}>
+        <div style={{ color: activeCase.color, fontSize: 11, fontWeight: 500, marginBottom: 4 }}>❓ Clinical question</div>
+        <div style={{ color: C.text, fontSize: 13, lineHeight: 1.6 }}>{activeCase.question}</div>
+      </div>
+
+      <button onClick={getHint} disabled={aiLoading} style={{ width: "100%", background: "linear-gradient(135deg, #1a2f6e, #1a1a4e)", border: `0.5px solid ${C.blue}55`, borderRadius: 12, padding: "11px 14px", color: C.blue, fontSize: 13, cursor: "pointer", marginBottom: 10 }}>
+        {aiLoading ? "🤖 Loading hint..." : "✨ Get AI teaching hint"}
+      </button>
+      {aiHint && (
+        <div style={{ background: C.surface, border: `0.5px solid ${C.blue}44`, borderRadius: 12, padding: "12px 14px", color: C.text, fontSize: 12, lineHeight: 1.7, marginBottom: 14, whiteSpace: "pre-wrap" }}>{aiHint}</div>
+      )}
+
+      {!revealed
+        ? <button onClick={() => setRevealed(true)} style={{ width: "100%", background: activeCase.color, border: "none", borderRadius: 12, padding: "11px 14px", color: "#fff", fontSize: 13, fontWeight: 500, cursor: "pointer" }}>Reveal answer</button>
+        : <div style={{ background: `${activeCase.color}15`, border: `0.5px solid ${activeCase.color}55`, borderRadius: 12, padding: "12px 14px" }}>
+            <div style={{ color: activeCase.color, fontSize: 11, fontWeight: 500, marginBottom: 6 }}>✅ Answer</div>
+            <div style={{ color: C.text, fontSize: 13, lineHeight: 1.7 }}>{activeCase.answer}</div>
+          </div>
+      }
+    </div>
+  );
+
+  return (
+    <div style={{ padding: "14px 18px 24px" }}>
+      <div style={{ marginBottom: 14 }}>
+        <div style={{ color: C.text, fontSize: 18, fontWeight: 600, marginBottom: 2 }}>MedLearn</div>
+        <div style={{ color: C.muted, fontSize: 12 }}>Real anonymised patient cases for students</div>
+      </div>
+
+      <div style={{ background: "#1a2440", border: `0.5px solid ${C.amber}44`, borderRadius: 12, padding: "10px 14px", marginBottom: 16, display: "flex", gap: 10, alignItems: "flex-start" }}>
+        <span style={{ fontSize: 18 }}>🔒</span>
+        <div>
+          <div style={{ color: C.amber, fontSize: 12, fontWeight: 500, marginBottom: 2 }}>Fully anonymised data</div>
+          <div style={{ color: C.muted, fontSize: 11, lineHeight: 1.5 }}>All cases use real clinical data with all patient identifiers removed. For educational use only.</div>
+        </div>
+      </div>
+
+      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+        {[{ n: "124", label: "Cases", color: C.blue }, { n: "8", label: "Specialties", color: C.purple }, { n: "AI", label: "Hints", color: C.teal }].map((s, i) => (
+          <div key={i} style={{ flex: 1, background: C.surface, borderRadius: 10, padding: "10px 8px", textAlign: "center", border: `0.5px solid ${C.border}` }}>
+            <div style={{ color: s.color, fontSize: 16, fontWeight: 600 }}>{s.n}</div>
+            <div style={{ color: C.muted, fontSize: 10 }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ fontSize: 11, color: C.muted, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 10 }}>Featured cases</div>
+      {CASES.map((cas, i) => (
+        <div key={i} onClick={() => openCase(cas)} style={{ background: C.surface, borderRadius: 14, padding: 14, marginBottom: 12, border: `0.5px solid ${C.border}`, cursor: "pointer", transition: "transform 0.15s" }}
+          onMouseEnter={e => e.currentTarget.style.transform = "scale(1.01)"}
+          onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              <div style={{ background: `${cas.color}22`, border: `0.5px solid ${cas.color}55`, borderRadius: 20, padding: "2px 10px", color: cas.color, fontSize: 11 }}>{cas.specialty}</div>
+              <div style={{ background: C.faint, borderRadius: 20, padding: "2px 10px", color: C.muted, fontSize: 11 }}>{cas.difficulty}</div>
+            </div>
+            <span style={{ color: C.muted, fontSize: 16 }}>›</span>
+          </div>
+          <div style={{ color: C.text, fontSize: 13, fontWeight: 500, marginBottom: 6, lineHeight: 1.4 }}>{cas.title}</div>
+          <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
+            {cas.tags.map((t, j) => (
+              <div key={j} style={{ background: C.faint, borderRadius: 6, padding: "2px 8px", color: C.muted, fontSize: 10 }}>{t}</div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ── AI Chat ───────────────────────────────────────────────────────────────────
+function AIChat() {
+  const [msgs, setMsgs] = useState(MESSAGES);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const bottomRef = useRef(null);
+  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs]);
+
+  const send = async () => {
+    const text = input.trim();
+    if (!text) return;
+    setInput("");
+    const newMsgs = [...msgs, { from: "user", text }];
+    setMsgs(newMsgs);
+    setLoading(true);
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1000,
+          system: "You are Cogniva's AI health assistant. Help users understand medical reports, scans, health plans, symptoms, medications, and wellness. Be warm, clear, concise. Use emoji. Never replace a real doctor.",
+          messages: newMsgs.map(m => ({ role: m.from === "user" ? "user" : "assistant", content: m.text }))
+        })
+      });
+      const data = await res.json();
+      setMsgs(prev => [...prev, { from: "ai", text: data.content?.[0]?.text || "Sorry, couldn't get a response." }]);
+    } catch { setMsgs(prev => [...prev, { from: "ai", text: "Connection error. Please try again." }]); }
+    setLoading(false);
+  };
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", minHeight: 500 }}>
+      <div style={{ padding: "14px 20px 10px" }}>
+        <div style={{ color: C.text, fontSize: 18, fontWeight: 600 }}>AI Health Assistant</div>
+        <div style={{ color: C.muted, fontSize: 12 }}>Powered by Cogniva AI · Always available</div>
+      </div>
+      <div style={{ flex: 1, overflowY: "auto", padding: "0 16px", maxHeight: 420 }}>
+        {msgs.map((m, i) => (
+          <div key={i} style={{ display: "flex", justifyContent: m.from === "user" ? "flex-end" : "flex-start", marginBottom: 12 }}>
+            {m.from === "ai" && <div style={{ width: 28, height: 28, background: `${C.blue}22`, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, marginRight: 8, flexShrink: 0 }}>🤖</div>}
+            <div style={{ maxWidth: "78%", background: m.from === "user" ? C.blue : C.surface, borderRadius: m.from === "user" ? "14px 14px 4px 14px" : "14px 14px 14px 4px", padding: "10px 12px", border: m.from === "user" ? "none" : `0.5px solid ${C.border}` }}>
+              <div style={{ color: m.from === "user" ? "#fff" : C.text, fontSize: 13, lineHeight: 1.6 }}>{m.text}</div>
+            </div>
+          </div>
+        ))}
+        {loading && (
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+            <div style={{ width: 28, height: 28, background: `${C.blue}22`, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15 }}>🤖</div>
+            <div style={{ background: C.surface, borderRadius: "14px 14px 14px 4px", padding: "10px 14px", border: `0.5px solid ${C.border}` }}>
+              <div style={{ display: "flex", gap: 4 }}>
+                {[0, 1, 2].map(j => <div key={j} style={{ width: 6, height: 6, borderRadius: "50%", background: C.blue, animation: "pulse 1.2s infinite", animationDelay: `${j * 0.2}s` }} />)}
+              </div>
+            </div>
+          </div>
+        )}
+        <div ref={bottomRef} />
+      </div>
+      <div style={{ padding: "10px 16px 16px", display: "flex", gap: 8 }}>
+        <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === "Enter" && send()}
+          placeholder="Ask about symptoms, reports, plan..."
+          style={{ flex: 1, background: C.surface, border: `0.5px solid ${C.border}`, borderRadius: 12, padding: "10px 14px", color: C.text, fontSize: 13, outline: "none" }} />
+        <button onClick={send} style={{ width: 42, height: 42, background: C.blue, border: "none", borderRadius: 12, cursor: "pointer", fontSize: 18 }}>→</button>
+      </div>
+      <style>{`@keyframes pulse{0%,100%{opacity:0.3;transform:scale(0.8)}50%{opacity:1;transform:scale(1)}}`}</style>
+    </div>
+  );
+}
+
+// ── Plan ──────────────────────────────────────────────────────────────────────
+function Plan() {
+  return (
+    <div style={{ padding: "14px 20px 20px" }}>
+      <div style={{ color: C.text, fontSize: 18, fontWeight: 600, marginBottom: 2 }}>Health Plan</div>
+      <div style={{ color: C.muted, fontSize: 12, marginBottom: 16 }}>Today — Sunday, May 10</div>
+      <div style={{ background: "linear-gradient(135deg, #062a28, #0a1e1c)", borderRadius: 14, padding: 14, marginBottom: 18, border: `0.5px solid #0e5550` }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div>
+            <div style={{ color: C.teal, fontSize: 12, marginBottom: 4 }}>✅ Daily Progress</div>
+            <div style={{ color: C.text, fontSize: 20, fontWeight: 600 }}>2 / 6 <span style={{ color: C.muted, fontSize: 12 }}>tasks done</span></div>
+          </div>
+          <div style={{ width: 52, height: 52, borderRadius: "50%", border: `3px solid ${C.teal}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ color: C.teal, fontWeight: 600, fontSize: 14 }}>33%</span>
+          </div>
+        </div>
+      </div>
+      <div style={{ fontSize: 11, color: C.muted, letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 10 }}>Schedule</div>
+      {PLAN.map((p, i) => (
+        <div key={i} style={{ display: "flex", gap: 12, marginBottom: 12 }}>
+          <div style={{ width: 52, color: C.muted, fontSize: 11, paddingTop: 3, flexShrink: 0 }}>{p.time}</div>
+          <div style={{ width: 2, background: `${p.color}44`, borderRadius: 2, flexShrink: 0 }} />
+          <div style={{ flex: 1, background: C.surface, borderRadius: 10, padding: "10px 12px", border: `0.5px solid ${C.border}` }}>
+            <div style={{ color: C.text, fontSize: 13, fontWeight: 500 }}>{p.task}</div>
+            <div style={{ display: "inline-block", background: `${p.color}22`, borderRadius: 20, padding: "2px 8px", color: p.color, fontSize: 10, marginTop: 4 }}>{p.category}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ── Profile ───────────────────────────────────────────────────────────────────
+function Profile() {
+  const stats = [
+    { label: "Reports", value: "12", color: C.blue },
+    { label: "Scans", value: "4", color: C.purple },
+    { label: "Streak", value: "7d", color: C.teal },
+  ];
+  const items = ["Personal Info", "Health Goals", "Medications", "Notifications", "Privacy & Data", "Help & Support"];
+  return (
+    <div style={{ padding: "14px 20px 20px" }}>
+      <div style={{ textAlign: "center", marginBottom: 20 }}>
+        <div style={{ width: 70, height: 70, background: `${C.blue}22`, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, margin: "0 auto 10px", border: `2px solid ${C.blue}44` }}>🧑</div>
+        <div style={{ color: C.text, fontSize: 18, fontWeight: 600 }}>Aryan Kumar</div>
+        <div style={{ color: C.muted, fontSize: 12 }}>aryan@email.com · Premium Member</div>
+      </div>
+      <div style={{ display: "flex", gap: 10, marginBottom: 20 }}>
+        {stats.map((s, i) => (
+          <div key={i} style={{ flex: 1, background: C.surface, borderRadius: 12, padding: "12px 10px", textAlign: "center", border: `0.5px solid ${C.border}` }}>
+            <div style={{ color: s.color, fontSize: 18, fontWeight: 600 }}>{s.value}</div>
+            <div style={{ color: C.muted, fontSize: 11 }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ background: C.surface, borderRadius: 14, border: `0.5px solid ${C.border}`, overflow: "hidden" }}>
+        {items.map((item, i) => (
+          <div key={i} style={{ padding: "13px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: i > 0 ? `0.5px solid ${C.border}` : "none", cursor: "pointer" }}>
+            <span style={{ color: C.text, fontSize: 13 }}>{item}</span>
+            <span style={{ color: C.muted, fontSize: 13 }}>›</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── App shell ─────────────────────────────────────────────────────────────────
+const SCREENS = [Home, Reports, Reels, MedLearn, AIChat, Plan, Profile];
+
+function CognivaApp() {
+  const [active, setActive] = useState(0);
+  const Screen = SCREENS[active];
+
+  return (
+    <div style={{ minHeight: "100vh", background: "#06091a", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px 12px", fontFamily: "'DM Sans', sans-serif" }}>
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+      <div style={{ width: 360, background: C.bg, borderRadius: 40, overflow: "hidden", border: "6px solid #1a2240", boxShadow: "0 40px 80px rgba(0,0,0,0.5)" }}>
+        {/* Status bar */}
+        <div style={{ background: C.bg, padding: "12px 24px 6px", display: "flex", justifyContent: "space-between" }}>
+          <span style={{ color: C.text, fontSize: 12, fontWeight: 500 }}>9:41</span>
+          <span style={{ color: C.text, fontSize: 12 }}>📶 🔋</span>
+        </div>
+
+        {/* Screen content */}
+        <div style={{ overflowY: active === 2 ? "hidden" : "auto", maxHeight: 590, minHeight: 590 }}>
+          <Screen />
+        </div>
+
+        {/* Bottom nav */}
+        <div style={{ background: "#0d1428", borderTop: `0.5px solid ${C.border}`, padding: "8px 0 16px", display: "flex", justifyContent: "space-around" }}>
+          {NAV.map((n, i) => (
+            <button key={i} onClick={() => setActive(i)} style={{ background: "none", border: "none", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: "4px 4px", minWidth: 36 }}>
+              <span style={{ fontSize: 16, opacity: active === i ? 1 : 0.38 }}>{n.icon}</span>
+              <span style={{ fontSize: 8.5, color: active === i ? C.blue : C.muted, fontWeight: active === i ? 500 : 400, whiteSpace: "nowrap" }}>{n.label}</span>
+              {active === i && <div style={{ width: 4, height: 4, background: C.blue, borderRadius: "50%" }} />}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+    /* ════════════════════════════════════════════════════════
+       ROOT — wires login → app
+    ════════════════════════════════════════════════════════ */
+    function Root() {
+      const [loggedIn, setLoggedIn] = useState(false);
+
+      if (loggedIn) return (
+        <div style={{animation:"fadeInApp .6s ease both"}}>
+          <style>{`@keyframes fadeInApp{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}`}</style>
+          <CognivaApp />
+        </div>
+      );
+      return <CognivaLogin onLoginSuccess={() => setLoggedIn(true)} />;
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<Root />);
+  </script>
 </body>
 </html>
